@@ -121,6 +121,17 @@
   // ---------- работы ----------
   $('[data-gallery]').innerHTML = S.gallery.map(function (g) { return '<figure class="rv"><img src="' + IMG(g.img) + '" alt="' + esc(g.alt) + '" loading="lazy"></figure>'; }).join('');
 
+  // ---------- украшения ----------
+  var J = S.jewelry;
+  if (J && J.photos && J.photos.length) {
+    $('#jewelry').hidden = false;
+    $('[data-jw-title]').textContent = J.title;
+    $('[data-jw-text]').textContent = J.text;
+    $('[data-jewelry]').innerHTML = J.photos.map(function (p, i) {
+      return '<figure class="jw-item jw-' + (i + 1) + ' rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy"></figure>';
+    }).join('');
+  }
+
   // ---------- косметика ----------
   if (S.products && S.products.length) {
     $('#products').hidden = false;
@@ -164,15 +175,21 @@
   burger.addEventListener('click', function () { var o = burger.getAttribute('aria-expanded') === 'true'; burger.setAttribute('aria-expanded', String(!o)); mnav.hidden = o; });
   $$('a', mnav).forEach(function (a) { a.addEventListener('click', function () { burger.setAttribute('aria-expanded', 'false'); mnav.hidden = true; }); });
   var ticking = false;
-  function onScroll() { var y = scrollY; hdr.classList.toggle('scrolled', y > 8); fab.classList.toggle('show', y > innerHeight * 0.7); ticking = false; }
+  var heroImg = $('.hero-bg img');
+  function onScroll() { var y = scrollY; hdr.classList.toggle('scrolled', y > 8);
+    if (heroImg && !reduce && y < innerHeight * 1.2) heroImg.style.translate = '0 ' + (y * 0.28).toFixed(1) + 'px'; fab.classList.toggle('show', y > innerHeight * 0.7); ticking = false; }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   // ---------- появление ----------
   var rvs = $$('.rv');
   if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
-    rvs.forEach(function (el, k) { el.style.transitionDelay = (k % 4) * 0.06 + 's'; io.observe(el); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rvs.forEach(function (el) {
+      var sib = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('rv'); });
+      var i = sib.indexOf(el); el.style.transitionDelay = (Math.min(i, 7) * 0.09) + 's'; el.style.setProperty('--d', (Math.min(i, 7) * 0.09) + 's');
+      io.observe(el);
+    });
     setTimeout(function () { rvs.forEach(function (el) { el.classList.add('in'); }); }, 4000);
   } else rvs.forEach(function (el) { el.classList.add('in'); });
 })();

@@ -261,10 +261,19 @@ window.SITE = {
       { name: 'Calm Body Cream', vol: '250 мл', text: 'Крем для тела', price: null },
       { name: 'Calm Shower Gel', vol: '300 мл', text: 'Гель для душа: очищает, не пересушивая кожу, бережёт её pH', price: null },
     ] },
-    { title: 'Украшения', photo: 'img/ring-feather.webp', photos: ['img/ring-feather.webp', 'img/ring-hand.webp'], alt: 'Кольцо с камнем-сердцем', items: [
-      { name: 'Кольцо с сердцем', vol: '', text: '', price: null },
-    ] },
   ],
+
+  // Украшения: только фото, без подписей. Порядок = раскладка мозаики.
+  jewelry: {
+    title: 'Украшения под любой образ',
+    text: 'В салоне можно подобрать украшения к любому образу по доступным ценам. Спросите администратора.',
+    photos: [
+      { img: 'jw-hand1', alt: 'Кольцо с подвеской на руке' },
+      { img: 'jw-tray', alt: 'Витрина с кольцами в салоне' },
+      { img: 'jw-pearl', alt: 'Кольца с жемчугом и камнями' },
+      { img: 'jw-flower', alt: 'Подвеска-цветок на цепочке' },
+    ],
+  },
 
   gallery: [
     { img: 'red', alt: 'Маникюр с бордовым гель-лаком' },

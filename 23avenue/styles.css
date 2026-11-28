@@ -271,3 +271,55 @@ a { color: inherit; }
 .lv-title { margin: clamp(56px, 7vw, 88px) 0 28px; font: 400 clamp(24px, 2.6vw, 32px)/1.2 var(--f-d); }
 @media (max-width: 960px) { .tm-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .tm-grid { gap: 22px 12px; } .tm h3 { font-size: 18px; } .tm p { font-size: 13px; } .tm figure { border-radius: 16px; margin-bottom: 12px; } }
+
+/* 29.11: анимации появления и блок украшений */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-wipe: cubic-bezier(.77, 0, .18, 1); }
+.js .rv { opacity: 0; transform: translateY(34px); filter: blur(6px); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out), filter 1.1s var(--ease-out); }
+.js .rv.in { opacity: 1; transform: none; filter: none; }
+/* фото раскрываются шторкой снизу и «оседают» */
+.js .gal figure.rv, .js .tm.rv figure, .js .jw-item.rv, .js .pd.rv figure { clip-path: inset(100% 0 0 0); }
+.js .gal figure.rv, .js .jw-item.rv { opacity: 1; transform: none; filter: none; transition: clip-path 1.3s var(--ease-wipe); }
+.js .gal figure.rv.in, .js .tm.rv.in figure, .js .jw-item.rv.in, .js .pd.rv.in figure { clip-path: inset(0 0 0 0); }
+.js .tm.rv figure, .js .pd.rv figure { transition: clip-path 1.3s var(--ease-wipe) var(--d, 0s); }
+.js .gal figure.rv img, .js .tm.rv figure img, .js .jw-item.rv img { transform: scale(1.18); transition: transform 1.8s var(--ease-out) var(--d, 0s); }
+.js .gal figure.rv.in img, .js .tm.rv.in figure img, .js .jw-item.rv.in img { transform: scale(1); }
+.gal figure.rv.in:hover img, .tm.rv.in:hover img, .jw-item.rv.in:hover img { transform: scale(1.05); }
+/* первый экран: заголовок проявляется по строкам */
+.hero h1 em { display: block; }
+.js .hero .rv { transition-duration: 1.4s; }
+.hero-bg img { will-change: translate; }
+/* блик на тёмной кнопке */
+.btn-dark { position: relative; overflow: hidden; }
+.btn-dark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s var(--ease-out); }
+.btn-dark:hover::after { transform: translateX(120%); }
+
+/* украшения */
+.jw { background: linear-gradient(180deg, #fff 0%, var(--soft, #FAEEF8) 100%); }
+.jw-head { display: grid; justify-items: center; text-align: center; gap: 0; margin-bottom: 40px; }
+.jw-head .h2 { margin-bottom: 14px; }
+.jw-lead { margin: 0; max-width: 46ch; color: var(--ink-2); font-size: 16.5px; }
+.jw-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(120px, 13vw, 170px); gap: 14px; }
+.jw-item { position: relative; margin: 0; overflow: hidden; border-radius: 22px; background: var(--pink); }
+.jw-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.jw-1 { grid-column: 1; grid-row: 1 / span 3; }
+.jw-2 { grid-column: 2 / span 2; grid-row: 1 / span 2; }
+.jw-3 { grid-column: 4; grid-row: 1 / span 3; }
+.jw-4 { grid-column: 2 / span 2; grid-row: 3; }
+/* блик по фото при появлении и наведении */
+.jw-item::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
+.jw-item.rv.in::after { animation: jwSheen 1.6s var(--ease-out) calc(var(--d, 0s) + .9s) 1 both; }
+.jw-item:hover::after { animation: jwSheen 1.2s var(--ease-out) 0s 1 both; }
+@keyframes jwSheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (max-width: 760px) {
+  .jw-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; gap: 10px; }
+  .jw-1 { grid-column: 1; grid-row: 1 / span 3; }
+  .jw-3 { grid-column: 2; grid-row: 1 / span 3; }
+  .jw-2 { grid-column: 1 / span 2; grid-row: 4 / span 2; }
+  .jw-4 { grid-column: 1 / span 2; grid-row: 6; }
+  .jw-item { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rv, .js .gal figure.rv, .js .tm.rv figure, .js .jw-item.rv, .js .pd.rv figure { opacity: 1; transform: none; filter: none; clip-path: none; }
+  .js .rv img { transform: none !important; }
+  .jw-item::after { display: none; }
+}
