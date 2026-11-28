@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAKLINE — Tree Care, Raleigh NC</title>
+<meta name="description" content="OAKLINE — thoughtful tree care, removal and preservation in Raleigh, North Carolina. Portfolio demo site.">
+<meta name="theme-color" content="#060b08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23060b08%22/%3E%3Cg fill=%22none%22 stroke=%22%23d4b483%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M32 8A24 24 0 0 0 32 56M32 17A15 15 0 0 0 32 47M32 26A6 6 0 0 0 32 38M32 4V60%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-bg.webp" as="image">
+<link rel="preload" href="img/hero-fg.webp" as="image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <svg class="loader__mark" viewBox="0 0 64 64"><use href="#mark"/></svg>
+    <div class="loader__word"><span>O</span><span>A</span><span>K</span><span>L</span><span>I</span><span>N</span><span>E</span></div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__meta"><span>Raleigh, North Carolina</span><span class="loader__pct">000</span></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path class="ring r1" d="M32 6 A26 26 0 0 0 32 58"/>
+      <path class="ring r2" d="M32 15 A17 17 0 0 0 32 49"/>
+      <path class="ring r3" d="M32 24 A8 8 0 0 0 32 40"/>
+      <path class="cut" d="M32 2 V62"/>
+      <path class="ring r4" d="M38 10 A22 22 0 0 1 54 32"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#top" aria-label="OAKLINE — back to top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+    <span>OAKLINE</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#services" data-link>Services</a>
+    <a href="#approach" data-link>Our approach</a>
+    <a href="#projects" data-link>Projects</a>
+    <a href="#contact" data-link>Contact</a>
+  </nav>
+  <div class="nav__right">
+    <a class="nav__call" href="tel:+19195550148"><span class="nav__call-k">Call us</span><span class="nav__call-n">(919) 555-0148</span></a>
+    <button class="btn btn--line nav__cta" data-estimate>Request an estimate</button>
+    <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="#services" data-link><small>01</small>Services</a>
+    <a href="#approach" data-link><small>02</small>Our approach</a>
+    <a href="#projects" data-link><small>03</small>Projects</a>
+    <a href="#contact" data-link><small>04</small>Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="tel:+19195550148">(919) 555-0148</a>
+    <button class="btn btn--solid" data-estimate>Request an estimate</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ 01 HERO ============ -->
+<section class="hero" id="top" data-theme="dark" aria-label="Introduction">
+  <div class="hero__stage">
+    <div class="hero__layer hero__bg"><img src="img/hero-bg.webp" alt="" width="2400" height="1500" fetchpriority="high"></div>
+    <canvas class="hero__dust" aria-hidden="true"></canvas>
+    <h1 class="hero__title" aria-label="We care for what roots us.">
+      <span class="ln"><span class="ln__in">We care for</span></span>
+      <span class="ln ln--2"><span class="ln__in">what roots us.</span></span>
+    </h1>
+    <div class="hero__layer hero__mid"><img src="img/hero-mid.webp" alt="" width="2400" height="1500"></div>
+    <div class="hero__layer hero__fg"><img src="img/hero-fg.webp" alt="A broad oak frames a misty North Carolina treeline at dawn" width="2400" height="1500"></div>
+    <div class="hero__mist" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__ui">
+    <p class="hero__desc reveal-up">Tree care <i>/</i> Removal <i>/</i> Preservation</p>
+    <div class="hero__ruler" aria-hidden="true">
+      <span>120 ft</span><span>90</span><span>60</span><span>30</span><span>0</span>
+    </div>
+    <div class="hero__bottom">
+      <p class="hero__copy reveal-up">Thoughtful tree care. Precision in every cut. Respect for the ground we leave behind.</p>
+      <div class="hero__actions reveal-up">
+        <button class="btn btn--solid btn--lg" data-estimate data-magnetic><span>Request an estimate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="hero__explore" href="#statement" data-link>Explore our work <span class="hero__arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero__coord reveal-up" aria-hidden="true">35.7796° N<br>78.6382° W</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 STATEMENT ============ -->
+<section class="statement" id="statement" data-theme="dark" aria-labelledby="st-title">
+  <div class="statement__head">
+    <p class="tag"><span>(02)</span> Philosophy</p>
+    <h2 class="statement__title" id="st-title">
+      <span class="w-line">The right care</span>
+      <span class="w-line">changes <span class="statement__inline" aria-hidden="true"><img src="img/avenue.webp" alt="" loading="lazy"></span> everything.</span>
+    </h2>
+  </div>
+  <div class="statement__body">
+    <figure class="statement__plate">
+      <div class="statement__plate-mask"><img src="img/avenue.webp" alt="An avenue of old oaks disappearing into morning fog" loading="lazy" width="1800" height="2200"></div>
+      <figcaption><span>Plate 02</span> Oak avenue, early fog</figcaption>
+    </figure>
+    <div class="statement__text">
+      <p class="statement__lead">Trees aren’t obstacles to remove or objects to maintain.</p>
+      <p class="statement__lead statement__lead--2">They’re part of the landscape, the property and the future.</p>
+      <div class="statement__cols">
+        <p>Our work begins with understanding what should stay, what needs attention and what needs to be done safely.</p>
+        <p>That means reading the whole tree — crown, structure, roots and surroundings — before a single cut is planned.</p>
+      </div>
+      <dl class="statement__triad">
+        <div><dt>Stay</dt><dd>Healthy structure, worth protecting</dd></div>
+        <div><dt>Attend</dt><dd>Deadwood, weight, clearance</dd></div>
+        <div><dt>Remove</dt><dd>Only when it’s the safe answer</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 SERVICES ============ -->
+<section class="services" id="services" data-theme="light" aria-labelledby="sv-title">
+  <div class="services__intro">
+    <p class="tag"><span>(03)</span> Services</p>
+    <h2 class="services__title" id="sv-title">Four disciplines.<br><em>One standard.</em></h2>
+    <ol class="sindex" aria-label="Service index">
+      <li><a href="#svc-removal" data-link data-img="img/removal.webp"><span class="sindex__n">01</span><span class="sindex__t">Tree removal</span><span class="sindex__d">Sectional · Rigged · Controlled</span></a></li>
+      <li><a href="#svc-pruning" data-link data-img="img/canopy.webp"><span class="sindex__n">02</span><span class="sindex__t">Tree pruning</span><span class="sindex__d">Structure · Clearance · Health</span></a></li>
+      <li><a href="#svc-stump" data-link data-img="img/stump.webp"><span class="sindex__n">03</span><span class="sindex__t">Stump grinding</span><span class="sindex__d">Below grade · Clean finish</span></a></li>
+      <li><a href="#svc-storm" data-link data-img="img/storm.webp"><span class="sindex__n">04</span><span class="sindex__t">Storm response</span><span class="sindex__d">Hazard first · Then cleanup</span></a></li>
+    </ol>
+    <div class="sindex__float" aria-hidden="true"><img alt=""></div>
+  </div>
+
+  <!-- 01 Removal -->
+  <article class="chap chap--removal" id="svc-removal" aria-labelledby="c1">
+    <div class="chap__media" data-cursor="Inspect">
+      <img src="img/removal.webp" alt="A tall dead pine stripped of limbs, rigging lines running to the ground, a climber halfway up" loading="lazy" width="1400" height="2000">
+      <div class="gauge" aria-hidden="true">
+        <span style="--y:4%">80 ft</span><span style="--y:28%">60</span><span style="--y:52%">40</span><span style="--y:76%">20</span>
+        <i class="gauge__mark"></i>
+      </div>
+      <svg class="rig" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M50 8 L50 140"/><path d="M50 8 L6 140"/><path d="M50 8 L96 140"/></svg>
+    </div>
+    <div class="chap__body">
+      <p class="chap__num">01 / 04</p>
+      <h3 class="chap__title" id="c1">Tree<br>removal</h3>
+      <p class="chap__lead">When a tree has to come down, the way it comes down matters as much as the decision.</p>
+      <p>We take trees apart in sections, lowering each piece on rigging rather than dropping it — so roofs, fences, gardens and lawns stay the way they were. Every removal starts with a plan for where each piece will go.</p>
+      <ul class="chap__list">
+        <li><span>Sectional dismantling</span><span>Piece by piece, top down</span></li>
+        <li><span>Rigged lowering</span><span>Controlled, not dropped</span></li>
+        <li><span>Tight-access work</span><span>Near homes, lines and fences</span></li>
+      </ul>
+      <button class="link-arrow" data-estimate data-service="Tree removal">Request a removal estimate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </article>
+
+  <!-- 02 Pruning -->
+  <article class="chap chap--pruning" id="svc-pruning" data-theme="dark" aria-labelledby="c2">
+    <div class="chap__full" data-cursor="Explore">
+      <img src="img/canopy.webp" alt="Looking up into an oak crown, morning light through the branches" loading="lazy" width="1800" height="1400">
+      <div class="cuts" aria-hidden="true">
+        <button class="cut-pt" style="--x:24%;--y:30%" tabindex="-1"><i></i><span>Deadwood<br><small>remove at collar</small></span></button>
+        <button class="cut-pt" style="--x:61%;--y:22%" tabindex="-1"><i></i><span>Crossing limb<br><small>reduce, prevent rubbing</small></span></button>
+        <button class="cut-pt" style="--x:78%;--y:60%" tabindex="-1"><i></i><span>End weight<br><small>reduction cut</small></span></button>
+        <button class="cut-pt" style="--x:38%;--y:70%" tabindex="-1"><i></i><span>Clearance<br><small>lift over roofline</small></span></button>
+      </div>
+    </div>
+    <div class="chap__overlay">
+      <p class="chap__num">02 / 04</p>
+      <h3 class="chap__title" id="c2">Tree <em>pruning</em></h3>
+      <div class="chap__split">
+        <p class="chap__lead">Good pruning is mostly restraint. We remove what creates risk or crowding — and leave the tree’s shape and strength intact.</p>
+        <p>Deadwood, crossing limbs, excess end weight, clearance over roofs and drives. Each cut is made at the right place so the tree can seal it. No topping, no lion-tailing.</p>
+      </div>
+      <p class="chap__hint" aria-hidden="true">Hover the canopy to see where cuts are planned</p>
+    </div>
+  </article>
+
+  <!-- 03 Stump -->
+  <article class="chap chap--stump" id="svc-stump" aria-labelledby="c3">
+    <div class="chap__body chap__body--l">
+      <p class="chap__num">03 / 04</p>
+      <h3 class="chap__title" id="c3">Stump<br>grinding</h3>
+      <p class="chap__lead">A finished job shouldn’t leave a trip hazard behind.</p>
+      <p>We grind stumps below grade so the area can be seeded, planted or built over, then rake out and clean up the chips. Surface roots near the stump are taken down with it.</p>
+    </div>
+    <div class="chap__disc" data-cursor="Rings">
+      <div class="chap__disc-rot"><img src="img/stump.webp" alt="Top-down view of a freshly cut stump showing growth rings" loading="lazy" width="1600" height="1600"></div>
+      <svg class="disc-ticks" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <p class="disc-label" aria-hidden="true"><span class="disc-count">0</span> rings read</p>
+    </div>
+    <div class="chap__depth" aria-hidden="true">
+      <div class="depth">
+        <span class="depth__grade">Grade</span>
+        <i class="depth__bar"></i>
+        <span class="depth__below">Below grade</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 04 Storm -->
+  <article class="chap chap--storm" id="svc-storm" data-theme="dark" aria-labelledby="c4">
+    <div class="chap__storm-media"><img src="img/storm.webp" alt="Rain over a dark treeline with a storm-snapped tree across the field" loading="lazy" width="2400" height="1400"><div class="flash" aria-hidden="true"></div></div>
+    <div class="chap__storm-body">
+      <p class="chap__num">04 / 04</p>
+      <h3 class="chap__title chap__title--xl" id="c4"><span>Storm</span><span>response</span></h3>
+      <div class="chap__storm-grid">
+        <p class="chap__lead">After severe weather, the first job is making the property safe. Cleanup comes second.</p>
+        <ol class="storm-steps">
+          <li><b>Secure</b> Hazard trees and hangers on structures, drives and lines are dealt with first.</li>
+          <li><b>Clear</b> Downed trees and limbs are cut, lowered and removed.</li>
+          <li><b>Document</b> We photograph damage before and after, useful if you file a claim.</li>
+        </ol>
+        <div class="chap__storm-cta">
+          <a class="btn btn--solid" href="tel:+19195550148">Call (919) 555-0148</a>
+          <button class="btn btn--line" data-estimate data-service="Storm response">Report storm damage</button>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 04 INTERACTIVE TREE ============ -->
+<section class="structure" id="structure" data-theme="dark" aria-labelledby="tr-title">
+  <div class="structure__pin">
+    <canvas class="structure__gl" aria-hidden="true"></canvas>
+    <img class="structure__fallback" src="img/tree-still.webp" alt="A rendered oak showing its crown, branch structure and root system" loading="lazy">
+    <div class="structure__hud">
+      <div class="structure__head">
+        <p class="tag"><span>(04)</span> Read the whole tree</p>
+        <h2 class="structure__title" id="tr-title">Every cut changes<br>the whole <em>structure.</em></h2>
+      </div>
+      <ol class="structure__steps">
+        <li class="is-on"><b>Crown</b><span>What you see from the street: about a third of the story.</span></li>
+        <li><b>Structure</b><span>Unions, leaders and limb weight decide how a tree carries load.</span></li>
+        <li><b>Roots</b><span>Most roots live in the top 18 inches of soil, often far past the drip line.</span></li>
+        <li><b>Defects</b><span>Deadwood, crossing limbs and heavy ends are where risk concentrates.</span></li>
+        <li><b>Care</b><span>Targeted cuts remove the risk. The tree keeps its form.</span></li>
+      </ol>
+      <div class="structure__readout" aria-hidden="true">
+        <div><span>Branches</span><b data-r="branches">0</b></div>
+        <div><span>Leaves</span><b data-r="leaves">0</b></div>
+        <div><span>Flagged</span><b data-r="flag">—</b></div>
+      </div>
+      <p class="structure__drag" aria-hidden="true"><span>Drag to rotate</span></p>
+      <div class="structure__progress" aria-hidden="true"><i></i></div>
+      <div class="structure__labels" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 APPROACH ============ -->
+<section class="approach" id="approach" data-theme="light" aria-labelledby="ap-title">
+  <div class="approach__track">
+    <div class="approach__panel approach__intro">
+      <p class="tag"><span>(05)</span> Our approach</p>
+      <h2 class="approach__title" id="ap-title">A process<br>you can <em>watch</em><br>happen.</h2>
+      <p class="approach__sub">Four stages, the same order on every job, whether it’s one limb or a whole lot.</p>
+      <p class="approach__scroll" aria-hidden="true">Scroll <span>→</span></p>
+    </div>
+    <svg class="approach__line" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+
+    <article class="approach__panel step step--1">
+      <div class="step__n">01</div>
+      <h3 class="step__t">Assess</h3>
+      <figure class="step__img"><img src="img/bark.webp" alt="Close-up of oak bark with a measuring tape around the trunk" loading="lazy"></figure>
+      <p class="step__p"><b>Thorough assessment.</b> We walk the property, look at the tree from every side, check the trunk, unions, canopy and root zone, and listen to what you need from the space.</p>
+    </article>
+
+    <article class="approach__panel step step--2">
+      <div class="step__n">02</div>
+      <h3 class="step__t">Plan</h3>
+      <figure class="step__plan">
+        <svg viewBox="0 0 400 300" class="plan" aria-label="Site plan sketch showing a house, the tree canopy, a marked drop zone and rigging anchor">
+          <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="currentColor" stroke-width="1"/></pattern></defs>
+          <g class="plan__grid"></g>
+          <rect class="plan__house" x="40" y="60" width="130" height="90"/>
+          <text x="105" y="110" class="plan__lbl">House</text>
+          <circle class="plan__canopy" cx="245" cy="125" r="78"/>
+          <circle class="plan__trunk" cx="245" cy="125" r="7"/>
+          <rect class="plan__drop" x="270" y="200" width="100" height="70" fill="url(#hatch)"/>
+          <text x="320" y="290" class="plan__lbl">Drop zone</text>
+          <path class="plan__rig" d="M245 125 L320 235"/>
+          <path class="plan__path" d="M30 270 C120 270 200 250 290 235"/>
+          <text x="40" y="262" class="plan__lbl">Access</text>
+          <path class="plan__dim" d="M167 125 H323"/>
+          <text x="245" y="40" class="plan__lbl">Canopy 52 ft</text>
+        </svg>
+      </figure>
+      <p class="step__p"><b>Safety-first planning.</b> Before work starts we know where every piece will land, where equipment will stand, what needs protecting, and how the crew moves around the site.</p>
+    </article>
+
+    <article class="approach__panel step step--3">
+      <div class="step__n">03</div>
+      <h3 class="step__t">Execute</h3>
+      <figure class="step__img step__img--tall"><img src="img/removal.webp" alt="Climber working on a tall pine with rigging lines" loading="lazy"></figure>
+      <p class="step__p"><b>Professional execution.</b> Climbers and ground crew work to the plan, with clear calls between them. Cuts are made cleanly and deliberately. If conditions change, the plan changes first.</p>
+    </article>
+
+    <article class="approach__panel step step--4">
+      <div class="step__n">04</div>
+      <h3 class="step__t">Restore</h3>
+      <figure class="step__img"><img src="img/p-lone.webp" alt="A single healthy oak in a clean, open meadow" loading="lazy"></figure>
+      <p class="step__p"><b>Thorough cleanup.</b> Wood, brush and chips are removed or left where you want them. Lawns are raked and blown clear. The site should look like we were never there — except for the tree.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 06 PROJECTS ============ -->
+<section class="projects" id="projects" data-theme="dark" aria-labelledby="pj-title">
+  <header class="projects__head">
+    <p class="tag"><span>(06)</span> Field notes</p>
+    <h2 class="projects__title" id="pj-title">Field <em>notes</em></h2>
+    <p class="projects__note">Portfolio demo content — the projects below are fictional examples written to show how real work would be presented.</p>
+  </header>
+
+  <div class="pgrid">
+    <article class="proj proj--a" data-cursor="View">
+      <div class="proj__img"><img src="img/p-house.webp" alt="A broad oak beside a small house at dusk" loading="lazy"></div>
+      <div class="proj__meta"><span>Five Points, Raleigh</span><span>Structural pruning</span></div>
+      <h3 class="proj__t">The Hayes Street Oak</h3>
+      <p class="proj__d">A 90-year-old white oak leaning over a 1920s bungalow. Two heavy limbs over the roof were reduced and the chimney cleared — without topping the crown.</p>
+    </article>
+    <article class="proj proj--b" data-cursor="View">
+      <div class="proj__img"><img src="img/p-pines.webp" alt="A line of tall loblolly pines against a pale sky" loading="lazy"></div>
+      <div class="proj__meta"><span>Wake Forest</span><span>Hazard removal</span></div>
+      <h3 class="proj__t">Loblolly Line</h3>
+      <p class="proj__d">Six storm-weakened pines along a back fence, dismantled in sections and lowered by rope. No equipment on the lawn, no damage to the fence.</p>
+    </article>
+    <article class="proj proj--c" data-cursor="View">
+      <div class="proj__img"><img src="img/p-tall.webp" alt="A tall, open-grown oak in a courtyard" loading="lazy"></div>
+      <div class="proj__meta"><span>North Hills, Raleigh</span><span>Removal &amp; stump grinding</span></div>
+      <h3 class="proj__t">Courtyard Oak</h3>
+      <p class="proj__d">A declining oak hemmed in by a patio and two walls. Crane-free sectional removal, stump ground below the pavers, courtyard replanted the same week.</p>
+    </article>
+    <article class="proj proj--d" data-cursor="View">
+      <div class="proj__img"><img src="img/p-lake.webp" alt="Oaks reflected in still lake water" loading="lazy"></div>
+      <div class="proj__meta"><span>Lake Johnson, Raleigh</span><span>Storm cleanup</span></div>
+      <h3 class="proj__t">Water’s Edge</h3>
+      <p class="proj__d">After a summer storm, a split red maple hung over a dock. Hanger secured first, then removed in pieces; shoreline brush cleared by hand.</p>
+    </article>
+    <article class="proj proj--e" data-cursor="View">
+      <div class="proj__img"><img src="img/p-lone.webp" alt="A single oak in an open meadow" loading="lazy"></div>
+      <div class="proj__meta"><span>Apex</span><span>Assessment &amp; crown cleaning</span></div>
+      <h3 class="proj__t">The Meadow Oak</h3>
+      <p class="proj__d">The owners assumed it had to go. A full assessment found sound wood — deadwood removed, one crossing limb reduced, tree kept.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 07 WHY ============ -->
+<section class="why" id="why" data-theme="light" aria-labelledby="wy-title">
+  <div class="why__aside">
+    <p class="tag"><span>(07)</span> Why OAKLINE</p>
+    <h2 class="why__title" id="wy-title">Authority isn’t<br>claimed. It’s shown<br><em>on site.</em></h2>
+    <figure class="why__img"><img src="img/bark.webp" alt="" loading="lazy"></figure>
+  </div>
+  <ol class="why__list">
+    <li><span class="why__code">Standard 01</span><h3>Safety-conscious work</h3><p>Every job starts with a site briefing and a work plan. Drop zones are marked and kept clear.</p></li>
+    <li><span class="why__code">Standard 02</span><h3>Professional equipment</h3><p>Climbing and rigging gear suited to the job, inspected and maintained — and the right machine for the access, not the biggest one.</p></li>
+    <li><span class="why__code">Standard 03</span><h3>Respect for property</h3><p>Lawn protection where equipment rolls, careful lowering near structures, and gardens treated like they’re ours.</p></li>
+    <li><span class="why__code">Standard 04</span><h3>Clear communication</h3><p>A written estimate that says exactly what will be done, and a call before we arrive. No surprises on the invoice.</p></li>
+    <li><span class="why__code">Standard 05</span><h3>Reliable scheduling</h3><p>We give you a date and keep it. If weather moves it, you hear from us first — not after.</p></li>
+    <li><span class="why__code">Standard 06</span><h3>Free estimates</h3><p>We come out, look at the tree with you and put the plan and price in writing. No cost, no obligation.</p></li>
+  </ol>
+</section>
+
+<!-- ============ 08 TESTIMONIALS ============ -->
+<section class="voices" id="voices" data-theme="dark" aria-labelledby="vc-title">
+  <div class="voices__top">
+    <p class="tag"><span>(08)</span> <span id="vc-title">Client voices</span></p>
+    <p class="voices__demo">Demo testimonials — fictional clients, written for this portfolio piece.</p>
+  </div>
+  <div class="voices__stage" aria-live="polite">
+    <span class="voices__mark" aria-hidden="true">“</span>
+    <figure class="voices__img" aria-hidden="true">
+      <img class="is-on" src="img/p-house.webp" alt="" loading="lazy"><img src="img/p-pines.webp" alt="" loading="lazy"><img src="img/storm.webp" alt="" loading="lazy">
+      <figcaption>Illustrative plate</figcaption>
+    </figure>
+    <figure class="quote is-on">
+      <blockquote>They told us which oak to save before they told us which one to take down. That’s when we knew we’d called the right people.</blockquote>
+      <figcaption><b>Margaret L.</b><span>Five Points, Raleigh · Pruning &amp; removal</span></figcaption>
+    </figure>
+    <figure class="quote">
+      <blockquote>A seventy-foot pine came down ten feet from our house, in pieces, and the lawn looked better afterwards than before.</blockquote>
+      <figcaption><b>Daniel &amp; Priya R.</b><span>Cary · Tree removal</span></figcaption>
+    </figure>
+    <figure class="quote">
+      <blockquote>The morning after the storm they had the limb off our garage by noon, and photos for the insurance company by dinner.</blockquote>
+      <figcaption><b>Tom W.</b><span>Wake Forest · Storm response</span></figcaption>
+    </figure>
+  </div>
+  <div class="voices__ctrl">
+    <button class="voices__btn" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="voices__bars" role="tablist" aria-label="Testimonials">
+      <button role="tab" aria-selected="true" aria-label="Testimonial 1"><i></i></button>
+      <button role="tab" aria-selected="false" aria-label="Testimonial 2"><i></i></button>
+      <button role="tab" aria-selected="false" aria-label="Testimonial 3"><i></i></button>
+    </div>
+    <button class="voices__btn" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- ============ 09 AREA ============ -->
+<section class="area" id="area" data-theme="light" aria-labelledby="ar-title">
+  <div class="area__text">
+    <p class="tag"><span>(09)</span> Service area</p>
+    <h2 class="area__title" id="ar-title">Raleigh<br>&amp; the <em>Triangle’s</em><br>edges.</h2>
+    <p class="area__p">Based in Raleigh, working across Wake County and the communities around it. Not sure if you’re in range? Ask — we’ll tell you straight.</p>
+    <ul class="area__towns"></ul>
+  </div>
+  <figure class="area__map">
+    <svg class="map" viewBox="0 0 800 640" role="img" aria-label="Schematic map of Raleigh and surrounding communities served by OAKLINE"></svg>
+    <figcaption><span>35.78° N · 78.64° W</span><span>Approximate positions · schematic</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============ 10 FAQ ============ -->
+<section class="faq" id="faq" data-theme="light" aria-labelledby="fq-title">
+  <div class="faq__aside">
+    <p class="tag"><span>(10)</span> FAQ</p>
+    <h2 class="faq__title" id="fq-title">Questions,<br>answered <em>plainly.</em></h2>
+    <p class="faq__p">Something else on your mind? <button class="inline-btn" data-estimate>Send us a note</button> or call (919) 555-0148.</p>
+  </div>
+  <div class="faq__list">
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa1" id="qb1"><span class="qa__n">01</span><span class="qa__q">When should a tree be removed?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa1" role="region" aria-labelledby="qb1"><div><p>When it’s dead or dying, structurally unsound in a way pruning can’t fix, leaning toward a target with signs of root failure, or simply in the wrong place for what you need. Plenty of trees that look worrying can be kept — that’s what the assessment is for.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa2" id="qb2"><span class="qa__n">02</span><span class="qa__q">How much does tree removal cost?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa2" role="region" aria-labelledby="qb2"><div><p>It depends on the tree’s size and condition, how close it is to structures or lines, how easy the site is to access, and whether you want the wood and stump removed. Rather than quote a range that may not fit your tree, we look at it in person and give you a fixed written price.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa3" id="qb3"><span class="qa__n">03</span><span class="qa__q">Do you provide free estimates?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa3" role="region" aria-labelledby="qb3"><div><p>Yes. We visit, walk the property with you and send a written estimate with the scope of work. There’s no charge and no obligation.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa4" id="qb4"><span class="qa__n">04</span><span class="qa__q">Can a damaged tree be saved?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa4" role="region" aria-labelledby="qb4"><div><p>Often, yes. Broken limbs can be cut back properly, and a tree that lost part of its crown can recover if the trunk and roots are sound. We’ll tell you honestly whether it’s worth trying — and when it isn’t.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa5" id="qb5"><span class="qa__n">05</span><span class="qa__q">Do you provide storm cleanup?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa5" role="region" aria-labelledby="qb5"><div><p>Yes. After severe weather we prioritise hazards — trees on structures, driveways and lines — then return for full cleanup. Call us directly for storm work so we can schedule by urgency.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button aria-expanded="false" aria-controls="qa6" id="qb6"><span class="qa__n">06</span><span class="qa__q">What happens to the debris?</span><span class="qa__ic" aria-hidden="true"></span></button></h3>
+      <div class="qa__a" id="qa6" role="region" aria-labelledby="qb6"><div><p>By default we haul everything away and leave the site raked and clean. If you’d like firewood cut to length or wood chips left for mulch, tell us at the estimate and we’ll plan for it.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 FINAL CTA ============ -->
+<section class="final" id="contact" data-theme="dark" aria-labelledby="fn-title">
+  <div class="final__bg"><img src="img/night.webp" alt="" loading="lazy"></div>
+  <div class="final__inner">
+    <p class="tag"><span>(11)</span> Contact</p>
+    <h2 class="final__title" id="fn-title"><span class="ln"><span class="ln__in">Let’s make room</span></span><span class="ln ln--2"><span class="ln__in">for what <em>matters.</em></span></span></h2>
+    <div class="final__row">
+      <button class="btn btn--solid btn--xl" data-estimate data-magnetic><span>Request your estimate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="final__phone" href="tel:+19195550148"><small>Or call</small>(919) 555-0148</a>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="foot__brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span>OAKLINE</span></div>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="#services" data-link>Services</a><a href="#approach" data-link>Approach</a><a href="#projects" data-link>Projects</a><a href="#faq" data-link>FAQ</a>
+    </nav>
+    <p class="foot__note">Raleigh, North Carolina · Demo site: OAKLINE is a fictional company and all contact details are placeholders.</p>
+    <p class="foot__c">© 2026</p>
+  </footer>
+</section>
+</main>
+
+<!-- ============ ESTIMATE DRAWER ============ -->
+<div class="drawer" id="estimate" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <p class="tag"><span>Free</span> Estimate request</p>
+      <button class="drawer__x" data-close aria-label="Close"><i></i><i></i></button>
+    </div>
+    <form class="form" novalidate>
+      <h2 class="drawer__title" id="dr-title">Tell us about<br>the <em>tree.</em></h2>
+      <fieldset class="chips">
+        <legend>What do you need?</legend>
+        <label><input type="radio" name="service" value="Tree removal"><span>Removal</span></label>
+        <label><input type="radio" name="service" value="Tree pruning"><span>Pruning</span></label>
+        <label><input type="radio" name="service" value="Stump grinding"><span>Stump grinding</span></label>
+        <label><input type="radio" name="service" value="Storm response"><span>Storm response</span></label>
+        <label><input type="radio" name="service" value="Not sure"><span>Not sure yet</span></label>
+        <p class="err" data-err="service"></p>
+      </fieldset>
+      <div class="f-row">
+        <div class="field"><input id="f-name" name="name" autocomplete="name" placeholder=" " required><label for="f-name">Full name</label><p class="err" data-err="name"></p></div>
+        <div class="field"><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-phone">Phone</label><p class="err" data-err="phone"></p></div>
+      </div>
+      <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">Email</label><p class="err" data-err="email"></p></div>
+      <div class="f-row f-row--addr">
+        <div class="field"><input id="f-addr" name="address" autocomplete="street-address" placeholder=" " required><label for="f-addr">Property address</label><p class="err" data-err="address"></p></div>
+        <div class="field"><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder=" " required><label for="f-zip">ZIP</label><p class="err" data-err="zip"></p></div>
+      </div>
+      <fieldset class="chips chips--sm">
+        <legend>Is anything on a structure, car or line right now?</legend>
+        <label><input type="radio" name="urgent" value="No" checked><span>No</span></label>
+        <label><input type="radio" name="urgent" value="Yes"><span>Yes — urgent</span></label>
+      </fieldset>
+      <p class="urgent-note" hidden>For anything on a structure or line, please also call <a href="tel:+19195550148">(919) 555-0148</a>. Stay clear of downed lines and call your utility.</p>
+      <div class="field field--area"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">Anything we should know? (optional)</label></div>
+      <div class="form__foot">
+        <button class="btn btn--solid btn--lg" type="submit"><span>Send request</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form__fine">Demo form: details are validated here but not sent anywhere.</p>
+      </div>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" hidden tabindex="-1">
+      <svg viewBox="0 0 64 64" class="done__mark" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 class="drawer__title">Request <em>received.</em></h2>
+      <p class="done__p">Thanks, <span class="done__name"></span>. In a live version this would reach the OAKLINE office, and someone would call you to set a time for the estimate.</p>
+      <p class="done__sum"></p>
+      <p class="form__fine">Demo only — nothing was sent.</p>
+      <button class="btn btn--line" data-close>Back to the site</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/tree.js"></script>
+</body>
+</html>
