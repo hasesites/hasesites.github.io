@@ -181,6 +181,65 @@
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  // ---------- бегущая строка ----------
+  var mq = $('[data-marq]');
+  if (mq) {
+    var words = ['Маникюр', 'Педикюр', 'Брови', 'Ресницы', 'Косметология', 'Волосы', 'Макияж', 'Украшения'];
+    var row = words.map(function (w) { return '<span>' + w + '</span><i>✦</i>'; }).join('');
+    mq.innerHTML = row + row + row;
+  }
+
+  // ---------- заголовки по словам ----------
+  function split(el) {
+    var k = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var o = document.createElement('span'); o.className = 'w';
+            var i = document.createElement('span'); i.className = 'wi'; i.textContent = t; i.style.transitionDelay = (k++ * 0.07) + 's';
+            o.appendChild(i); frag.appendChild(o);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(el);
+    el.classList.add('split');
+  }
+  if (!reduce) $$('.hero h1, .h2').forEach(split);
+
+  // ---------- полоса прогресса, параллакс украшений ----------
+  var prog = $('.prog'), jwItems = $$('.jw-item');
+  function onScroll2() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    if (!reduce) jwItems.forEach(function (el, i) {
+      var r = el.getBoundingClientRect(), c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      el.style.setProperty('--py', (c * (i % 2 ? -28 : 28)).toFixed(1) + 'px');
+    });
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(onScroll2); }, { passive: true }); onScroll2();
+
+  // ---------- наклон карточек и «магнитные» кнопки ----------
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    $$('.tm figure, .jw-item, .gal figure').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%'); el.style.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
+        el.classList.add('tilt');
+      });
+      el.addEventListener('pointerleave', function () { el.classList.remove('tilt'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+    $$('.btn').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px'; });
+      b.addEventListener('pointerleave', function () { b.style.translate = '0 0'; });
+    });
+  }
+
   // ---------- появление ----------
   var rvs = $$('.rv');
   if ('IntersectionObserver' in window && !reduce) {

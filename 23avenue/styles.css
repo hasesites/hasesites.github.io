@@ -323,3 +323,37 @@ a { color: inherit; }
   .js .rv img { transform: none !important; }
   .jw-item::after { display: none; }
 }
+
+/* 29.11 b: сильнее анимации */
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; background: linear-gradient(90deg, var(--accent), #e8b4d6); transform: scaleX(0); transform-origin: 0 50%; }
+/* заголовки выезжают по словам из-под маски */
+.js .split.rv { opacity: 1; transform: none; filter: none; }
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .wi { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: 0 100%; transition: transform 1.2s var(--ease-out); }
+.split.in .wi { transform: none; }
+.hero h1.split em { display: block; }
+.hero h1.split em .wi { transition-duration: 1.4s; }
+.js .hero .rv:not(.split) { transition-delay: .5s !important; }
+.js .hero .cta.rv { transition-delay: .75s !important; }
+/* первый экран: медленный «вдох» фото */
+.hero-bg img { animation: settle 2.4s var(--ease) forwards, breathe 18s ease-in-out 2.4s infinite alternate; }
+@keyframes breathe { from { scale: 1; } to { scale: 1.07; } }
+/* бегущая строка */
+.marq { overflow: hidden; padding: 22px 0; border-block: 1px solid var(--line); background: #fff; }
+.marq-in { display: flex; width: max-content; align-items: center; gap: 34px; animation: marq 38s linear infinite; }
+.marq span { font: italic 400 clamp(26px, 3.2vw, 42px)/1 var(--f-d); color: var(--ink); white-space: nowrap; }
+.marq i { font-style: normal; color: var(--accent); font-size: 18px; }
+.marq:hover .marq-in { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-33.333%); } }
+/* наклон карточек за курсором и блик */
+.tm figure, .jw-item, .gal figure { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease-out), clip-path 1.3s var(--ease-wipe), box-shadow .6s var(--ease-out); }
+.tm figure.tilt, .jw-item.tilt, .gal figure.tilt { transition: transform .12s linear, box-shadow .4s; box-shadow: 0 30px 60px -30px rgba(60, 20, 50, .45); }
+.tm figure::before, .gal figure::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), transparent 55%); transition: opacity .4s; }
+.tm figure, .gal figure { position: relative; }
+.tm figure.tilt::before, .gal figure.tilt::before { opacity: 1; }
+/* украшения плавают при прокрутке */
+.jw-item img { translate: 0 var(--py, 0px); scale: 1.08; }
+.btn { transition: background .3s, color .3s, border-color .3s, translate .35s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .marq-in { animation: none; } .split .wi { transform: none; } .jw-item img { translate: none; scale: 1; } }
+.js .gal figure.rv.in, .js .jw-item.rv.in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease-out), clip-path 1.3s var(--ease-wipe), box-shadow .6s var(--ease-out); }
+.js .gal figure.rv.in.tilt, .js .jw-item.rv.in.tilt { transition: transform .12s linear, box-shadow .4s; }
