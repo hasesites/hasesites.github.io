@@ -443,8 +443,8 @@ html.js [data-reveal]{opacity:0;transform:translateY(28px)}
   .scale{height:88svh}
   .scale__quote p{font-size:clamp(40px,11.4vw,64px)}
   .reticle{width:84px;height:84px;margin:-42px 0 0 -42px}
-  .reticle__label{left:auto;right:calc(100% + 30px)}
-  .reticle__label::before{left:auto;right:-26px;width:20px}
+  .reticle__label{left:50%;top:calc(100% + 10px);transform:translateX(-50%)}
+  .reticle__label::before{display:none}
   .tree{height:420vh}
   .tree__title{font-size:20px}
   .tree__name{font-size:clamp(56px,17vw,90px)}
