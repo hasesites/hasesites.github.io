@@ -12,7 +12,7 @@ if (!ok) document.documentElement.classList.add('no-gl'); else init();
 function init() {
   const data = growTree({ seed: 20261129, kind: 'oak', maxGen: SMALL ? 5 : 6, leafN: SMALL ? 20 : 26, scaffolds: 5, roots: true });
   markDefects(data, 4, 5);
-  const T = buildTree(data, { quality: SMALL ? .6 : 1, barkColor: 0x463f36, leafColors: [0x4a6838, 0x557340, 0x5f7a46, 0x6a7f4c, 0x435f34, 0x73835a] });
+  const T = buildTree(data, { quality: SMALL ? .6 : 1, barkColor: 0x4a3d31, hi: 0xff6a2a, leafColors: [0x4a6838, 0x557340, 0x5f7a46, 0x6a7f4c, 0x435f34, 0x73835a] });
   const H = data.bbox.max.y, crownR = Math.max(data.bbox.max.x, -data.bbox.min.x, data.bbox.max.z, -data.bbox.min.z);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -24,11 +24,11 @@ function init() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x16201a, .018);
+  scene.fog = new THREE.FogExp2(0x15110d, .018);
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 200);
   scene.add(T.group);
 
-  scene.add(new THREE.HemisphereLight(0xd6dccf, 0x1d261f, 1.25));
+  scene.add(new THREE.HemisphereLight(0xd6dccf, 0x1f1913, 1.25));
   const key = new THREE.DirectionalLight(0xfff1dc, 3.4);
   key.position.set(7, 14, 6); key.castShadow = true;
   key.shadow.mapSize.set(SMALL ? 1024 : 2048, SMALL ? 1024 : 2048);
@@ -41,9 +41,9 @@ function init() {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .5, transparent: true }));
   shadow.rotation.x = -Math.PI / 2; shadow.receiveShadow = true; scene.add(shadow);
   const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, '#fff'); gr.addColorStop(.45, '#999'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
-  const soilMat = new THREE.MeshBasicMaterial({ color: 0x111912, transparent: true, alphaMap: tex, depthWrite: false, opacity: .95 });
+  const soilMat = new THREE.MeshBasicMaterial({ color: 0x0f0c09, transparent: true, alphaMap: tex, depthWrite: false, opacity: .95 });
   const soil = new THREE.Mesh(new THREE.CircleGeometry(crownR * 2, 64), soilMat); soil.rotation.x = -Math.PI / 2; soil.position.y = -.01; scene.add(soil);
-  const lineMat = new THREE.MeshBasicMaterial({ color: 0xc99a73, transparent: true, opacity: 0, depthWrite: false });
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xff7a3d, transparent: true, opacity: 0, depthWrite: false });
   const grade = new THREE.Mesh(new THREE.RingGeometry(crownR * .98, crownR, 128), lineMat); grade.rotation.x = -Math.PI / 2; grade.position.y = .01; scene.add(grade);
 
   /* stages, driven by scroll */
@@ -99,6 +99,7 @@ function init() {
   function setStage(s) {
     if (s === stage) return; stage = s;
     cap.style.opacity = 0;
+    document.querySelectorAll('.tree__steps li').forEach((li, k) => li.classList.toggle('is-on', k === s));
     setTimeout(() => { nEl.textContent = `${s + 1} / 5`; nameEl.textContent = STAGES[s][0]; textEl.textContent = STAGES[s][1]; cap.style.opacity = 1; }, RM ? 0 : 280);
   }
 
