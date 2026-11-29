@@ -19,7 +19,7 @@
   const go = el => { if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 
   /* nav: takes the tone of the section beneath it */
-  const nav = $('[data-nav]'), menu = $('#menu'), menuBtn = $('.nav__menu');
+  const nav = $('[data-nav]'), menu = $('#menu'), menuBtn = $('.nav__menu'), dock = $('.dock');
   let lastY = 0, ticking = false;
   function navUpdate() {
     ticking = false;
@@ -30,6 +30,8 @@
     lastY = y;
     const under = document.elementsFromPoint(innerWidth / 2, 36).map(e => e.closest('section,footer')).find(Boolean);
     nav.classList.toggle('is-light', !open && !!under && under.dataset.tone !== 'dark');
+    const c = document.getElementById('contact').getBoundingClientRect();
+    dock.classList.toggle('is-on', !open && y > innerHeight * .8 && c.top > innerHeight * .6 && document.getElementById('estimate').hidden);
     let act = null;
     ['services', 'approach', 'work', 'area'].forEach(id => { const r = document.getElementById(id).getBoundingClientRect(); if (r.top < innerHeight * .45 && r.bottom > innerHeight * .45) act = id; });
     $$('.nav__links a').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + act));
@@ -103,14 +105,14 @@
   if (RM) {
     $$('[data-in],[data-reveal]').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
     words.forEach(w => w.style.opacity = 1);
+    $('.sheet').classList.add('is-in');
   } else {
     /* hero entrance */
     gsap.set('.hero__title .l>span', { yPercent: 110 });
     gsap.timeline({ defaults: { ease: E } })
       .fromTo('.hero__media img', { scale: 1.14 }, { scale: 1, duration: 3.2, ease: 'power2.out' })
       .to('.hero__title .l>span', { yPercent: 0, duration: 1.5, stagger: .11 }, .35)
-      .to('.hero [data-in]', { opacity: 1, y: 0, duration: 1.3, stagger: .1 }, .95)
-      .from('.gauge', { opacity: 0, duration: 1.2 }, 1.2);
+      .to('.hero [data-in]', { opacity: 1, y: 0, duration: 1.3, stagger: .1 }, .95);
     gsap.to('.hero__media', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__title', { y: -90, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__title, .hero__aside', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '35% top', end: '85% top', scrub: true } });
@@ -119,11 +121,9 @@
     if (FINE) {
       const hero = $('.hero'), mx = gsap.quickTo('.hero__media img', 'x', { duration: 1.6, ease: 'power3' }), my = gsap.quickTo('.hero__media img', 'y', { duration: 1.6, ease: 'power3' });
       const tx = gsap.quickTo('.hero__title', 'x', { duration: 1.8, ease: 'power3' });
-      const gm = gsap.quickTo('.gauge__mark', 'y', { duration: .9, ease: 'power3' }), gauge = $('.gauge');
       hero.addEventListener('pointermove', e => {
         const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
         mx(nx * -26); my(ny * -16); tx(nx * 10);
-        const g = gauge.getBoundingClientRect(); gm(Math.max(0, Math.min(g.height - 8, e.clientY - g.top)));
       });
     }
 
@@ -186,6 +186,14 @@
       $$('.shot__img').forEach(f => gsap.from(f, { clipPath: 'inset(100% 0 0 0)', duration: 1.5, ease: 'power3.inOut', scrollTrigger: { trigger: f, start: 'top 88%', once: true } }));
       gsap.from('.work__title', { y: 40, opacity: 0, duration: 1.3, ease: E, scrollTrigger: { trigger: '.work__title', start: 'top 88%', once: true } });
     }
+
+    /* the estimate sheet settles onto the page and ticks itself off */
+    const sheet = $('.sheet');
+    gsap.fromTo(sheet, { rotation: 5, y: 120 }, { rotation: -1.6, y: 0, ease: 'none', scrollTrigger: { trigger: '.trust', start: 'top bottom', end: 'center center', scrub: 1 } });
+    ScrollTrigger.create({ trigger: sheet, start: 'top 60%', once: true, onEnter: () => {
+      sheet.classList.add('is-in');
+      $$('.is-check dd', sheet).forEach((d, i) => d.style.setProperty('--d', (i * .14) + 's'));
+    } });
 
     /* trust: counted, not claimed */
     $$('[data-count]').forEach(el => {
