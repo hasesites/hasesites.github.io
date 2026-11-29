@@ -24,7 +24,7 @@ function init() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0e1511, .018);
+  scene.fog = new THREE.FogExp2(0x16201a, .018);
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 200);
   scene.add(T.group);
 
@@ -41,9 +41,9 @@ function init() {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .5, transparent: true }));
   shadow.rotation.x = -Math.PI / 2; shadow.receiveShadow = true; scene.add(shadow);
   const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, '#fff'); gr.addColorStop(.45, '#999'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
-  const soilMat = new THREE.MeshBasicMaterial({ color: 0x0b110d, transparent: true, alphaMap: tex, depthWrite: false, opacity: .95 });
+  const soilMat = new THREE.MeshBasicMaterial({ color: 0x111912, transparent: true, alphaMap: tex, depthWrite: false, opacity: .95 });
   const soil = new THREE.Mesh(new THREE.CircleGeometry(crownR * 2, 64), soilMat); soil.rotation.x = -Math.PI / 2; soil.position.y = -.01; scene.add(soil);
-  const lineMat = new THREE.MeshBasicMaterial({ color: 0x8fa287, transparent: true, opacity: 0, depthWrite: false });
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xc99a73, transparent: true, opacity: 0, depthWrite: false });
   const grade = new THREE.Mesh(new THREE.RingGeometry(crownR * .98, crownR, 128), lineMat); grade.rotation.x = -Math.PI / 2; grade.position.y = .01; scene.add(grade);
 
   /* stages, driven by scroll */

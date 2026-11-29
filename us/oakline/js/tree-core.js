@@ -232,7 +232,7 @@ function inject(mat, U, part) {
 export function buildTree(tree, o = {}) {
   const U = {
     uGrow: { value: tree.maxGrow }, uThick: { value: 1 }, uCut: { value: 0 },
-    uFlag: { value: 0 }, uLeaf: { value: 1 }, uHi: { value: new THREE.Color(o.hi ?? 0xd9dccf) }
+    uFlag: { value: 0 }, uLeaf: { value: 1 }, uHi: { value: new THREE.Color(o.hi ?? 0xe2b48a) }
   };
   const group = new THREE.Group();
   const bark = new THREE.MeshStandardMaterial({ color: o.barkColor ?? 0x211e1a, roughness: .95, metalness: 0 });

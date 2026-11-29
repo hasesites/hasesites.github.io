@@ -30,7 +30,7 @@
     const under = document.elementsFromPoint(innerWidth / 2, 40).map(e => e.closest('section')).find(Boolean);
     nav.classList.toggle('is-light', !open && !!under && under.dataset.tone !== 'dark');
     let act = null;
-    ['services', 'approach', 'projects', 'contact'].forEach(id => { const r = document.getElementById(id).getBoundingClientRect(); if (r.top < innerHeight * .45 && r.bottom > innerHeight * .45) act = id; });
+    ['services', 'approach', 'work', 'area'].forEach(id => { const r = document.getElementById(id).getBoundingClientRect(); if (r.top < innerHeight * .45 && r.bottom > innerHeight * .45) act = id; });
     $$('.nav__links a').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + act));
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(navUpdate); } }, { passive: true });
@@ -53,7 +53,7 @@
     $$('[data-in],[data-reveal]').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
   } else {
     gsap.timeline({ defaults: { ease: E } })
-      .fromTo('.hero__media img', { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.8, ease: 'power2.out' })
+      .fromTo('.hero__media img', { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 3, ease: 'power2.out' })
       .to('.hero__title .line>span', { y: 0, yPercent: 0, duration: 1.6, stagger: .12 }, .5)
       .to('.hero [data-in]', { opacity: 1, y: 0, duration: 1.4, stagger: .1 }, 1.0);
     gsap.set('.hero__title .line>span', { yPercent: 105 });
@@ -68,12 +68,14 @@
     });
     $$('[data-plate]').forEach(p => {
       const img = $('img', p);
-      gsap.to(p, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: p, start: 'top 85%', once: true } });
+      gsap.to(p, { clipPath: 'inset(0% 0 0 0 round 6px)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: p, start: 'top 85%', once: true } });
       gsap.fromTo(img, { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.to('.contact__title .line>span', { yPercent: 0, y: 0, duration: 1.6, stagger: .12, ease: E, scrollTrigger: { trigger: '.contact__title', start: 'top 80%', once: true } });
     gsap.set('.contact__title .line>span', { yPercent: 105 });
-    gsap.fromTo('.contact__media img', { yPercent: -6 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    gsap.fromTo('.contact__media img', { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    gsap.fromTo('.band__media img', { yPercent: -14 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.intro__inset', { y: 60 }, { y: -30, ease: 'none', scrollTrigger: { trigger: '.intro__main', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
   /* services: the sticky frame follows whichever service is in view */
@@ -84,19 +86,6 @@
       ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: self => self.isActive && set(i) });
       s.addEventListener('pointerenter', () => matchMedia('(min-width:901px)').matches && set(i));
     });
-  })();
-
-  /* testimonials */
-  (function () {
-    const q = $$('.quote'), count = $('.voices__count b'), sec = $('.voices');
-    let i = 0, timer;
-    const show = n => { i = (n + q.length) % q.length; q.forEach((x, k) => x.classList.toggle('is-on', k === i)); count.textContent = i + 1; restart(); };
-    const restart = () => { clearTimeout(timer); if (!RM) timer = setTimeout(() => show(i + 1), 8000); };
-    $$('.arrow').forEach(b => b.addEventListener('click', () => show(i + +b.dataset.dir)));
-    sec.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
-    sec.addEventListener('pointerenter', () => clearTimeout(timer));
-    sec.addEventListener('pointerleave', restart);
-    new IntersectionObserver(([e]) => e.isIntersecting ? restart() : clearTimeout(timer)).observe(sec);
   })();
 
   /* service area: quiet map, towns placed by real coordinates */
