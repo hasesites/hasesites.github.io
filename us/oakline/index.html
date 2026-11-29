@@ -383,7 +383,7 @@
 <script src="js/main.js?v=404"></script>
 <script type="module">
 const t=document.getElementById('tree');let done=false;const go=()=>{if(done)return;done=true;import('./js/tree.js?v=404')};
-if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'1800px 0px'});io.observe(t)}else go();
+const near=()=>{if(t.getBoundingClientRect().top<innerHeight+1800){removeEventListener('scroll',near);go()}};addEventListener('scroll',near,{passive:true});near();
 </script>
 </body>
 </html>
