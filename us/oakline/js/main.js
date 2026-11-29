@@ -160,12 +160,21 @@
     gsap.from('.scale__quote p', { y: 60, opacity: 0, duration: 1.4, ease: E, scrollTrigger: { trigger: '.scale__quote', start: 'top 88%', once: true } });
 
     /* approach: the rope pays out as the steps descend */
-    const rope = $('.appr__rope path');
-    if (rope) {
-      const L = rope.getTotalLength();
-      gsap.set(rope, { strokeDasharray: L, strokeDashoffset: L });
-      gsap.to(rope, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.appr__steps', start: 'top 75%', end: 'bottom 70%', scrub: true } });
-    }
+    const rope = $('.appr__rope path'), stepsEl = $('.appr__steps');
+    const drawRope = () => {
+      if (getComputedStyle(rope.parentNode).display === 'none') return;
+      const b = stepsEl.getBoundingClientRect();
+      const pts = $$('.step', stepsEl).map(st => [st.offsetLeft, st.offsetTop]);
+      let d = `M${-b.left} ${pts[0][1] - 40} C ${pts[0][0] * .5 - b.left * .5} ${pts[0][1] - 40} ${pts[0][0] - 60} ${pts[0][1]} ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], sag = 46; d += ` C ${x0 + (x1 - x0) * .35} ${y0 + sag} ${x0 + (x1 - x0) * .7} ${y1 + sag * .6} ${x1} ${y1}`; }
+      const [xl, yl] = pts[pts.length - 1]; d += ` C ${xl + 80} ${yl + 30} ${b.width} ${yl + 60} ${innerWidth - b.left} ${yl + 70}`;
+      rope.setAttribute('d', d);
+      const L = rope.getTotalLength(); rope.style.strokeDasharray = L; return L;
+    };
+    drawRope();
+    const ropeST = ScrollTrigger.create({ trigger: stepsEl, start: 'top 75%', end: 'bottom 65%', scrub: true, onRefresh: drawRope,
+      onUpdate: self => { const L = parseFloat(rope.style.strokeDasharray) || 0; rope.style.strokeDashoffset = L * (1 - self.progress); } });
+    rope.style.strokeDashoffset = rope.style.strokeDasharray;
 
     /* work */
     if (HORIZ) {
@@ -205,11 +214,13 @@
     $$('.svc__fig img').forEach((i, k) => i.addEventListener('load', () => { imgs[k].src = i.currentSrc || i.src; }, { once: true }));
     const qx = gsap.quickTo(fl, 'x', { duration: RM ? .01 : .7, ease: 'power3' }), qy = gsap.quickTo(fl, 'y', { duration: RM ? .01 : .7, ease: 'power3' });
     const qr = gsap.quickTo(fl, 'rotation', { duration: .9, ease: 'power3' });
-    let px = 0;
+    let px = 0, rt = 0;
     list.addEventListener('pointermove', e => {
       const r = sec.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
-      qx(x + 36); qy(y - fl.offsetHeight * .5); qr(Math.max(-6, Math.min(6, (e.clientX - px) * .4))); px = e.clientX;
+      const body = $('.svc__body', list).getBoundingClientRect().left - r.left;
+      qx(Math.min(x + 36, body - fl.offsetWidth - 28)); qy(y - fl.offsetHeight * .5); qr(Math.max(-6, Math.min(6, (e.clientX - px) * .4))); px = e.clientX;
+      clearTimeout(rt); rt = setTimeout(() => qr(0), 140);
       const li = e.target.closest('.svc');
       if (li) imgs.forEach((m, k) => m.classList.toggle('is-on', k === +li.dataset.i));
     });
