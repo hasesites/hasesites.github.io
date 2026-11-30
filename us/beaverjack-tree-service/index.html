@@ -386,6 +386,8 @@
 <script type="module">
 const t=document.getElementById('tree');let done=false;const go=()=>{if(done)return;done=true;import('../_oak/js/tree.js?v=404')};
 const near=()=>{if(t.getBoundingClientRect().top<innerHeight+1800){removeEventListener('scroll',near);go()}};addEventListener('scroll',near,{passive:true});near();
+/* Lead Scout: build the 3D tree while the visitor reads the hero, not in the middle of a scroll */
+addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(go,{timeout:2500}));
 </script>
 </body>
 </html>
