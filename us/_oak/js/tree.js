@@ -16,12 +16,13 @@ function init() {
   const H = data.bbox.max.y, crownR = Math.max(data.bbox.max.x, -data.bbox.min.x, data.bbox.max.z, -data.bbox.min.z);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.25 : 1.5));   // Lead Scout: 2x → 1.5x, same look, ~45% fewer pixels
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;   // the light is fixed: shadows only change when the tree itself changes
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x15110d, .018);
@@ -107,6 +108,7 @@ function init() {
   let visible = false, last = performance.now();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = performance.now(); }, { rootMargin: '200px' }).observe(sec);
   const target = new THREE.Vector3();
+  let shadowSig = '';
   function frame(now) {
     requestAnimationFrame(frame);
     if (!visible) return;
@@ -135,10 +137,17 @@ function init() {
     target.set(0, ty, 0);
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, ty + Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
     camera.lookAt(target);
+    const sig = [g, T.U.uThick.value, T.U.uLeaf.value, ph.cut, ph.roots].map(v => v.toFixed(3)).join();
+    if (sig !== shadowSig) { shadowSig = sig; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
     setStage(ph.stage);
     bar.style.transform = `scaleX(${st.p.toFixed(4)})`;
   }
+  // compile every shader now (while idle), not on the first visible frame mid-scroll
+  const rv = T.rMesh && T.rMesh.visible; if (T.rMesh) T.rMesh.visible = true;
+  try { renderer.compile(scene, camera); } catch (e) {}
+  if (T.rMesh) T.rMesh.visible = rv;
+  renderer.shadowMap.needsUpdate = true;
   requestAnimationFrame(frame);
   window.OAK_TREE = { st, T, renderer };
 }
