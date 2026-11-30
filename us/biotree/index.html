@@ -2,222 +2,376 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BioTree — Tree Care in Oakdale, Minnesota</title>
 <meta name="robots" content="noindex, nofollow">
-<title>BioTree | Tree Service in Oakdale</title>
-<meta name="description" content="BioTree: tree removal, tree trimming and stump grinding in Oakdale, Minnesota. Call for a quote.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f8f3ec;--surface:#fffdf9;--ink:#24190f;--muted:#6b5a4b;--accent:#8a4a26;--accent-ink:#ffffff;--hi:#2f5b45;
-  --line:color-mix(in srgb,var(--ink) 12%,transparent);--soft:color-mix(in srgb,var(--accent) 9%,var(--bg));
-  --head:"Manrope",ui-serif,Georgia,serif;--body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --r:18px;--max:1180px}
-:root{--head:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
-h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px;letter-spacing:-.01em}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
-.btn-ghost{border-color:currentColor}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.scrolled{border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 19px/1.1 var(--head);letter-spacing:-.01em}
-.brand img{height:44px;width:auto;max-width:180px;object-fit:contain}
-.mark{width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
-.mark svg{width:22px;height:22px;fill:currentColor}
-nav.links{display:flex;gap:28px;font-weight:500;font-size:15px}nav.links a{text-decoration:none;color:var(--muted)}nav.links a:hover{color:var(--ink)}
-.top .btn{padding:12px 20px;font-size:15px}
-/* hero */
-.hero{position:relative}
-.hero-photo{min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero-photo .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.72) 100%)}
-.hero-photo .wrap{position:relative;z-index:2;padding-bottom:84px;padding-top:120px;width:100%}
-.hero-photo .eyebrow{color:#fff}.hero-photo .sub{color:rgba(255,255,255,.86)}
-.hero-photo .btn-ghost{color:#fff}
-.hero h1{font-size:clamp(42px,6.4vw,84px);max-width:15ch}
-.hero .sub{font-size:clamp(18px,1.7vw,21px);max-width:54ch;margin:22px 0 34px;color:var(--muted)}
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-split .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:80px}
-.hero-split .media{position:relative}
-.hero-split .media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
-.float{position:absolute;left:-28px;bottom:32px;background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 20px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;font-weight:600;max-width:300px}
-.float i{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--accent);flex:none}
-.float svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-.hero-type{overflow:hidden}
-.hero-type .wrap{padding-top:96px;padding-bottom:110px;position:relative}
-.hero-type h1{font-size:clamp(48px,7.4vw,104px);max-width:11.5ch}
-.hero-type .wrap>*{position:relative;z-index:1}
-.hero-type .art{position:absolute;right:-60px;top:40px;width:min(520px,48vw);opacity:.9;pointer-events:none}
-/* strips & sections */
-.claims{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
-.claims .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;padding-top:22px;padding-bottom:22px;font-weight:600}
-.claims span{display:inline-flex;gap:10px;align-items:center}
-.claims svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2.2}
-.claims .area{margin-left:auto;color:var(--muted);font-weight:500}
-section.block{padding:clamp(72px,9vw,120px) 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
-.head p{max-width:46ch;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
-.card i{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
-.card svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card p{color:var(--muted);margin:10px 0 0;font-size:16px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about img{border-radius:24px;aspect-ratio:5/4;object-fit:cover;width:100%}
-.about .text p{font-size:18px;color:var(--muted)}
-.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-.ticks li{display:flex;gap:12px;align-items:center;font-weight:600}
-.ticks svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.4}
-.alt{background:var(--surface)}
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:14px}
-.gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.gallery img:nth-child(1){grid-column:span 3;grid-row:span 2}.gallery img:nth-child(2){grid-column:span 3;grid-row:span 1}
-.gallery img:nth-child(3){grid-column:span 3}.gallery img:nth-child(n+4){grid-column:span 2}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{padding:32px;border-radius:var(--r);border:1px solid var(--line);position:relative;background:var(--bg)}
-.step::before{counter-increment:s;content:"0" counter(s);font:700 15px/1 var(--body);color:var(--accent);display:block;margin-bottom:28px;letter-spacing:.08em}
-.step p{color:var(--muted);margin:10px 0 0}
-.band{background:var(--accent);color:var(--accent-ink);border-radius:32px;padding:clamp(40px,6vw,72px);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.band h2{max-width:18ch}.band .btn-primary{background:var(--accent-ink);color:var(--accent);box-shadow:none}
-.band .btn-ghost{color:var(--accent-ink)}
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-.contact dl{margin:28px 0 0;display:grid;gap:20px}.contact dt{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
-.contact dd{margin:4px 0 0;font-size:20px;font-weight:600}.contact dd a{text-decoration:none}
-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
-form .full{grid-column:1/-1}
-input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;outline:none;width:100%}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
-textarea{min-height:120px;resize:vertical}
-.notice{display:none;grid-column:1/-1;padding:14px 16px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:15px}
-footer{padding:46px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.demo-note{opacity:.75}
-.callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
-.callbar a{flex:1;justify-content:center;padding:15px}
-@media (max-width:900px){
-  nav.links{display:none}.hero-split .wrap,.about,.contact{grid-template-columns:1fr;gap:36px}
-  .float{left:12px}.steps{grid-template-columns:1fr}.claims .area{margin-left:0}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gallery img{grid-column:auto!important;grid-row:auto!important}
-  .gallery img:first-child{grid-column:1/-1!important;grid-row:span 2!important}
-  form{grid-template-columns:1fr;padding:24px}.callbar{display:flex}.top .btn span{display:none}
-  .hero-type .art{opacity:.18;right:-120px}
-}
-</style>
+<meta name="description" content="Design concept for BioTree: tree removal, tree trimming and stump grinding in Oakdale, MN.">
+<meta name="theme-color" content="#1b1510">
+<meta property="og:title" content="BioTree — Tree care in Oakdale, MN">
+<meta property="og:description" content="Tree removal, tree trimming and stump grinding in Oakdale, MN.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1200&h=630&q=78">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=2000&q=76 2000w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=2400&q=76 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="../_oak/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../_oak/css/style.css?v=404">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.OAK)document.documentElement.classList.remove('js')},4000)</script>
+
 </head>
 <body>
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo.svg" alt="BioTree"></a>
-    <nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav>
-    <a class="btn btn-primary" href="tel:+18003113919"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><span>(800) 311-3919</span></a>
-    
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <a class="logo" href="#top" data-link aria-label="BioTree, back to top">
+    <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><circle cx="17.2" cy="15" r="10"/><circle cx="18.2" cy="14.2" r="5.6"/><circle cx="18.8" cy="13.6" r="1.8" class="f"/></svg>
+    <span>BioTree</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#services" data-link>Services</a>
+    <a href="#approach" data-link>Approach</a>
+    <a href="#work" data-link>Work</a>
+    <a href="#area" data-link>Service area</a>
+  </nav>
+  <div class="nav__end">
+    <a class="nav__tel" href="tel:+18003113919">(800) 311-3919</a>
+    <button class="tag tag--sm" data-estimate><span>Get an estimate</span></button>
+    <button class="nav__menu" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
   </div>
 </header>
 
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#services" data-link><small>01</small>Services</a>
+    <a href="#approach" data-link><small>02</small>Approach</a>
+    <a href="#work" data-link><small>03</small>Work</a>
+    <a href="#area" data-link><small>04</small>Service area</a>
+    <a href="#contact" data-link><small>05</small>Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="menu__tel" href="tel:+18003113919">(800) 311-3919</a>
+    <button class="tag" data-estimate><span>Request an estimate</span></button>
+  </div>
+</div>
 
+<main id="main">
 
-
-
-
-<section class="hero hero-type">
-  <svg class="art" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.4" opacity=".55">
-    <circle cx="260" cy="170" r="30"/><circle cx="260" cy="170" r="54"/><circle cx="260" cy="170" r="78"/><circle cx="260" cy="170" r="102"/><circle cx="260" cy="170" r="126"/><circle cx="260" cy="170" r="150"/><circle cx="260" cy="170" r="174"/><circle cx="260" cy="170" r="198"/><circle cx="260" cy="170" r="222"/></g>
-    <path d="M260 60l46 74h-28l38 58h-44v58h-24v-58h-44l38-58h-28z" fill="var(--accent)"/></svg>
-  <div class="wrap">
-    <span class="eyebrow">Tree specialists · Oakdale, Minnesota</span>
-    <h1 style="margin-top:22px">Tree Removal in Oakdale, done safely and cleanly</h1>
-    <p class="sub">BioTree offers tree removal, tree trimming and stump grinding in Oakdale, Minnesota — call for a straight answer and a clear quote.</p>
-    <div class="ctas"><a class="btn btn-primary" href="#contact">Get a Quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+18003113919"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg> (800) 311-3919</a></div>
+<!-- HERO -->
+<section class="hero" id="top" data-tone="dark" aria-labelledby="h-title">
+  <div class="hero__media"><img src="https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=2000&q=76 2000w, https://images.unsplash.com/photo-1631300313270-227604e71ea5?auto=format&fit=crop&w=2400&q=76 2400w" sizes="100vw" alt="An arborist in a harness and spikes working at the top of a tall trunk against a stormy sky" fetchpriority="high"></div>
+  <div class="hero__shade"></div>
+  <p class="hero__kicker mono" data-in><span class="dot"></span>Tree care · Removal · Trimming</p>
+  <h1 class="hero__title" id="h-title" aria-label="We care for what roots us.">
+    <span class="l l1"><span>We care</span></span>
+    <span class="l l2"><span>for what</span></span>
+    <span class="l l3"><span>roots us<em>.</em></span></span>
+  </h1>
+  <div class="hero__aside" data-in>
+    <p>Thoughtful tree care for Oakdale and the surrounding area. Precision in every cut, and respect for the ground we leave behind.</p>
+    <div class="hero__ctas">
+      <button class="tag" data-estimate><span>Request an estimate</span></button>
+      <a class="line-link line-link--tel" href="tel:+18003113919">Call (800) 311-3919</a>
+    </div>
+  </div>
+  <div class="hero__foot mono" data-in>
+    <span>44.96° N · 92.96° W</span>
+    <span class="hide-s">Oakdale, Minnesota</span>
+    <a href="#approach" data-link>See how we work ↓</a>
   </div>
 </section>
 
+<!-- MANIFESTO -->
+<section class="mani" id="intro" data-tone="light" aria-labelledby="m-title">
+  <div class="wrap mani__grid">
+    <p class="label mono"><b>01</b>Philosophy</p>
+    <h2 class="mani__title" id="m-title" data-reveal>The right care changes everything.</h2>
+    <p class="mani__lead" data-words>Trees aren’t obstacles to remove or objects to maintain. They’re part of the landscape <span class="chip"><img src="https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=400&q=76" srcset="https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=320&q=76 320w" sizes="160px" alt="" loading="lazy"></span>, the property <span class="chip"><img src="https://images.unsplash.com/photo-1754321889123-0485c7fea5f1?auto=format&fit=crop&w=400&q=76" srcset="https://images.unsplash.com/photo-1754321889123-0485c7fea5f1?auto=format&fit=crop&w=320&q=76 320w" sizes="160px" alt="" loading="lazy"></span> and the <span class="nw"><span class="w">future</span> <span class="chip"><img src="https://images.unsplash.com/photo-1698075957695-308d15d0771f?auto=format&fit=crop&w=400&q=76" srcset="https://images.unsplash.com/photo-1698075957695-308d15d0771f?auto=format&fit=crop&w=320&q=76 320w" sizes="160px" alt="" loading="lazy"></span>.</span></p>
+    <div class="mani__body">
+      <p data-reveal>Our work begins with understanding what should stay, what needs attention and what needs to be done safely. We read the crown, the structure, the roots and everything around them before a single cut is planned.</p>
+      <a class="line-link line-link--dark" href="#services" data-link data-reveal>Our services</a>
+    </div>
+    <figure class="mani__fig" data-plate>
+      <img src="https://images.unsplash.com/photo-1772428278877-98333687e044?auto=format&fit=crop&w=1200&q=76" srcset="https://images.unsplash.com/photo-1772428278877-98333687e044?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1772428278877-98333687e044?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1772428278877-98333687e044?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1772428278877-98333687e044?auto=format&fit=crop&w=960&q=76 960w" sizes="(max-width: 900px) 70vw, 26vw" alt="Climbing ropes, carabiners and a saddle hanging from a tree trunk" loading="lazy">
+      <figcaption class="mono">Rope, saddle and a plan. Most of our work happens in the canopy, by hand.</figcaption>
+    </figure>
+  </div>
+</section>
 
-
-<div class="claims"><div class="wrap">
-  
-  <span class="area">Serving Oakdale, Minnesota and nearby communities.</span>
-</div></div>
-
-
-<section class="block" id="services">
+<!-- SERVICES -->
+<section class="svcs" id="services" data-tone="dark" aria-labelledby="s-title">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow">Services</span><h2 style="margin-top:14px">What we do</h2></div>
-      <p>BioTree · Oakdale, Minnesota</p></div>
-    <div class="grid">
-      <article class="card"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M5 21h14"/></svg></i><h3>Tree Removal</h3><p>Safe removal of dead, damaged or unwanted trees — including tight spots near homes, fences and lines.</p></article><article class="card"><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6M4 12h4M16 12h4"/></svg></i><h3>Tree Trimming</h3><p>Trimming that keeps trees healthy, clears roofs and driveways, and improves how your property looks.</p></article><article class="card"><i><svg viewBox="0 0 24 24"><path d="M5 10c0-2 3-3 7-3s7 1 7 3v7c0 2-3 3-7 3s-7-1-7-3zM5 10c0 2 3 3 7 3s7-1 7-3"/></svg></i><h3>Stump Grinding</h3><p>Stumps ground below the surface so the area can be replanted, seeded or paved.</p></article><article class="card"><i><svg viewBox="0 0 24 24"><path d="M12 2l3 7h-2v3h3l-4 10-4-10h3V9H9z"/></svg></i><h3>Tree Care</h3><p>Year-round care that keeps your trees healthy and safe.</p></article>
+    <div class="svcs__head">
+      <p class="label mono"><b>02</b>Services</p>
+      <h2 class="svcs__title" id="s-title" data-reveal>Three disciplines,<br>one standard of care.</h2>
+    </div>
+    <ol class="svcs__list">
+      <li class="svc" data-i="0">
+        <span class="svc__n mono">01</span>
+        <h3 class="svc__name">Tree removal</h3>
+        <div class="svc__body">
+          <p>When a tree has to come down, how it comes down matters as much as the decision. We dismantle in sections and lower each piece on rigging, so roofs, fences and gardens stay exactly as they were.</p>
+          <ul class="svc__tags mono"><li>Sectional dismantling</li><li>Rigged lowering</li><li>Tight access</li></ul>
+          <button class="svc__cta" data-estimate data-service="Tree removal">Estimate a removal</button>
+        </div>
+        <figure class="svc__fig"><img src="https://images.unsplash.com/photo-1754321860056-ca7254d5e7ac?auto=format&amp;fit=crop&amp;w=1200&amp;q=76" srcset="https://images.unsplash.com/photo-1754321860056-ca7254d5e7ac?auto=format&amp;fit=crop&amp;w=320&amp;q=76 320w, https://images.unsplash.com/photo-1754321860056-ca7254d5e7ac?auto=format&amp;fit=crop&amp;w=480&amp;q=76 480w, https://images.unsplash.com/photo-1754321860056-ca7254d5e7ac?auto=format&amp;fit=crop&amp;w=640&amp;q=76 640w, https://images.unsplash.com/photo-1754321860056-ca7254d5e7ac?auto=format&amp;fit=crop&amp;w=960&amp;q=76 960w" sizes="(max-width: 1023px) 92vw, 30vw" alt="Arborist in a green helmet cutting into a trunk with a chainsaw" loading="lazy"></figure>
+      </li>
+      <li class="svc" data-i="1">
+        <span class="svc__n mono">02</span>
+        <h3 class="svc__name">Tree trimming</h3>
+        <div class="svc__body">
+          <p>Good pruning is mostly restraint. Deadwood, crossing limbs and excess weight come out; every cut is made where the tree can seal it.</p>
+          <ul class="svc__tags mono"><li>Structural pruning</li><li>Clearance</li><li>Crown cleaning</li></ul>
+          <button class="svc__cta" data-estimate data-service="Tree trimming">Estimate trimming</button>
+        </div>
+        <figure class="svc__fig"><img src="https://images.unsplash.com/photo-1657730390984-13ab529bb175?auto=format&amp;fit=crop&amp;w=1200&amp;q=76" srcset="https://images.unsplash.com/photo-1657730390984-13ab529bb175?auto=format&amp;fit=crop&amp;w=320&amp;q=76 320w, https://images.unsplash.com/photo-1657730390984-13ab529bb175?auto=format&amp;fit=crop&amp;w=480&amp;q=76 480w, https://images.unsplash.com/photo-1657730390984-13ab529bb175?auto=format&amp;fit=crop&amp;w=640&amp;q=76 640w, https://images.unsplash.com/photo-1657730390984-13ab529bb175?auto=format&amp;fit=crop&amp;w=960&amp;q=76 960w" sizes="(max-width: 1023px) 92vw, 30vw" alt="Climber in a yellow helmet and harness working among the limbs of a large tree" loading="lazy"></figure>
+      </li>
+      <li class="svc" data-i="2">
+        <span class="svc__n mono">03</span>
+        <h3 class="svc__name">Stump grinding</h3>
+        <div class="svc__body">
+          <p>A finished job shouldn’t leave a trip hazard behind. Stumps are ground below grade so the ground can be seeded, planted or built over, and chips are raked out or left as mulch.</p>
+          <ul class="svc__tags mono"><li>Below grade</li><li>Surface roots</li><li>Clean finish</li></ul>
+          <button class="svc__cta" data-estimate data-service="Stump grinding">Estimate stump grinding</button>
+        </div>
+        <figure class="svc__fig"><img src="https://images.unsplash.com/photo-1588878226647-8e489d9faa37?auto=format&amp;fit=crop&amp;w=1200&amp;q=76" srcset="https://images.unsplash.com/photo-1588878226647-8e489d9faa37?auto=format&amp;fit=crop&amp;w=320&amp;q=76 320w, https://images.unsplash.com/photo-1588878226647-8e489d9faa37?auto=format&amp;fit=crop&amp;w=480&amp;q=76 480w, https://images.unsplash.com/photo-1588878226647-8e489d9faa37?auto=format&amp;fit=crop&amp;w=640&amp;q=76 640w, https://images.unsplash.com/photo-1588878226647-8e489d9faa37?auto=format&amp;fit=crop&amp;w=960&amp;q=76 960w" sizes="(max-width: 1023px) 92vw, 30vw" alt="Operator running a stump grinder on a front lawn beside a white house" loading="lazy"></figure>
+      </li>
+      </ol>
+  </div>
+  <div class="svc-float" aria-hidden="true"></div>
+</section>
+
+<!-- SCALE / STANDARD -->
+<section class="scale" data-tone="dark" aria-label="The BioTree standard">
+  <div class="scale__media"><img src="https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=2000&q=76 2000w, https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=2400&q=76 2400w" sizes="100vw" alt="A climber tied in high in the crown of a large bare tree" loading="lazy"></div>
+  <div class="reticle" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46"/><path d="M60 0v22M60 98v22M0 60h22M98 60h22"/></svg>
+    <span class="reticle__label mono">Climber, tied in</span>
+  </div>
+  <blockquote class="scale__quote">
+    <p>We’d rather<br>save a tree<br>than sell you<br>a removal.</p>
+    <footer class="mono">The BioTree standard</footer>
+  </blockquote>
+</section>
+
+<!-- TREE -->
+<section class="tree" id="tree" data-tone="dark" aria-labelledby="tr-title">
+  <div class="tree__pin">
+    <canvas class="tree__gl" aria-hidden="true"></canvas>
+    <img class="tree__still" src="../_oak/img/tree-still.webp" alt="A rendered oak showing its crown and branch structure" loading="lazy">
+    <div class="tree__ui">
+      <div class="tree__head">
+        <p class="label mono"><b>03</b>Read the whole tree</p>
+        <h2 class="tree__title" id="tr-title">Professional care starts with understanding the whole tree.</h2>
+      </div>
+      <ol class="tree__steps mono" aria-hidden="true"><li class="is-on">Crown</li><li>Structure</li><li>Roots</li><li>Assessment</li><li>Care</li></ol>
+      <div class="tree__caption" aria-live="polite">
+        <p class="tree__stage"><span class="tree__n mono">1 / 5</span><span class="tree__name">Crown</span></p>
+        <p class="tree__text">What you see from the street is only part of the story.</p>
+      </div>
+      <p class="tree__hint mono" aria-hidden="true">Scroll to read · drag to turn</p>
+      <div class="tree__bar" aria-hidden="true"><i></i></div>
     </div>
   </div>
 </section>
 
-<section class="block alt" id="about">
-  <div class="wrap about">
-    
-    <div class="text" style="grid-column:1/-1;max-width:760px">
-      <span class="eyebrow">About</span>
-      <h2 style="margin:14px 0 18px">About BioTree</h2>
-      <p>BioTree is a tree service company based in Oakdale, Minnesota. We focus on tree removal and tree trimming and leave every property clean.</p>
+<!-- APPROACH -->
+<section class="appr" id="approach" data-tone="light" aria-labelledby="a-title">
+  <div class="wrap">
+    <div class="appr__head">
+      <p class="label mono"><b>04</b>Our approach</p>
+      <h2 class="appr__title" id="a-title" data-reveal>The same four steps, on every job.</h2>
+    </div>
+    <div class="appr__steps">
+      <svg class="appr__rope" aria-hidden="true"><path d=""/></svg>
+      <article class="step" data-reveal><span class="step__n">01</span><h3>Assess</h3><p>We walk the property and look at the tree from every side: trunk, unions, canopy and root zone. Then we listen to what you need from the space.</p></article>
+      <article class="step" data-reveal><span class="step__n">02</span><h3>Plan</h3><p>Before work starts we know where every piece will land, where equipment will stand and what needs protecting.</p></article>
+      <article class="step" data-reveal><span class="step__n">03</span><h3>Execute</h3><p>Climbers and ground crew work to the plan with clear calls between them. If conditions change, the plan changes first.</p></article>
+      <article class="step" data-reveal><span class="step__n">04</span><h3>Restore</h3><p>Wood, brush and chips are removed or left where you want them. Lawns are raked and blown clear before we leave.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work is-stack" id="work" data-tone="light" aria-labelledby="w-title">
+  <div class="work__pin">
+    <div class="work__track">
+      <header class="work__intro">
+        <p class="label mono"><b>05</b>The work</p>
+        <h2 class="work__title" id="w-title">What a day with BioTree looks like.</h2>
+        <p class="work__note mono">Illustrative scenes from tree work in the field.</p>
+      </header>
+      <figure class="shot shot--a">
+        <div class="shot__img"><img src="https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=1600&q=76 1600w" sizes="(max-width: 1023px) 88vw, 34vw" alt="Climber in a red and black shirt ascending a tall trunk on a rope" loading="lazy"></div>
+        <figcaption><span class="mono">Field note 01</span><b>Up before the saw.</b> A climber sets rigging points so every piece can be lowered, not dropped.</figcaption>
+      </figure>
+      <figure class="shot shot--b">
+        <div class="shot__img"><img src="https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=2000&q=76 2000w" sizes="(max-width: 1023px) 92vw, 52vw" alt="Arborist cutting through a log with a chainsaw, sawdust flying" loading="lazy"></div>
+        <figcaption><span class="mono">Field note 02</span><b>Clean cuts on the ground.</b> Wood is cut to length for hauling, or for your firewood stack.</figcaption>
+      </figure>
+      <figure class="shot shot--d">
+        <div class="shot__img"><img src="https://images.unsplash.com/photo-1521633603986-cb82a097ffba?auto=format&fit=crop&w=1200&q=76" srcset="https://images.unsplash.com/photo-1521633603986-cb82a097ffba?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1521633603986-cb82a097ffba?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1521633603986-cb82a097ffba?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1521633603986-cb82a097ffba?auto=format&fit=crop&w=960&q=76 960w" sizes="(max-width: 1023px) 70vw, 24vw" alt="A freshly cut log section with a chainsaw resting beside it" loading="lazy"></div>
+      </figure>
+      <figure class="shot shot--c">
+        <div class="shot__img"><img src="https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1772546287524-9134d662117f?auto=format&fit=crop&w=2000&q=76 2000w" sizes="(max-width: 1023px) 92vw, 46vw" alt="A wide, ancient oak with a full green crown" loading="lazy"></div>
+        <figcaption><span class="mono">Field note 03</span><b>And the trees we leave standing.</b> Most of our visits end with a healthier tree, not a missing one.</figcaption>
+      </figure>
+      <div class="work__end"><p>Your tree, next?</p><button class="tag" data-estimate><span>Request an estimate</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="why" data-tone="blaze" aria-labelledby="t-title">
+  <div class="wrap trust__grid">
+    <div class="trust__copy">
+      <p class="label mono"><b>06</b>Why BioTree</p>
+      <h2 class="trust__title" id="t-title" data-reveal>Trust is earned on&nbsp;site.</h2>
+      <p class="trust__lede" data-reveal>Before a saw starts, you have the plan and the price on paper. This is what that paper covers — on every job.</p>
       
+      <button class="tag tag--dark" data-estimate><span>Get your written estimate</span></button>
     </div>
-  </div>
-</section>
-
-
-
-<section class="block " id="process">
-  <div class="wrap">
-    <div class="head"><div><span class="eyebrow">How it works</span><h2 style="margin-top:14px">Simple from first call to clean-up</h2></div></div>
-    <div class="steps"><div class="step"><h3>Tell us what you need</h3><p>Call or send a few details about the trees and where they are.</p></div><div class="step"><h3>Get a clear quote</h3><p>We check the job and explain the work and the price up front.</p></div><div class="step"><h3>Work done right</h3><p>Careful work, full clean-up, and a yard you can use again.</p></div></div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:0">
-  <div class="wrap"><div class="band">
-    <h2>Need a tree looked at?</h2>
-    <div class="ctas"><a class="btn btn-primary" href="#contact">Get a Quote</a><a class="btn btn-ghost" href="tel:+18003113919"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg> (800) 311-3919</a></div>
-  </div></div>
-</section>
-
-<section class="block alt" id="contact">
-  <div class="wrap contact">
-    <div>
-      <span class="eyebrow">Contact</span>
-      <h2 style="margin-top:14px">Get a Quote</h2>
-      <dl>
-        <div><dt>Phone</dt><dd><a href="tel:+18003113919">(800) 311-3919</a></dd></div>
-        
-        <div><dt>Service area</dt><dd>Oakdale, Minnesota</dd></div>
+    <article class="sheet" aria-labelledby="sh-title">
+      <header class="sheet__head">
+        <svg class="sheet__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><circle cx="17.2" cy="15" r="10"/><circle cx="18.2" cy="14.2" r="5.6"/><circle cx="18.8" cy="13.6" r="1.8" class="f"/></svg>
+        <div><p class="sheet__brand">BioTree</p><h3 class="sheet__title" id="sh-title">Written estimate</h3></div>
+        <span class="sheet__badge mono">Sample layout</span>
+      </header>
+      <dl class="sheet__rows">
+        <div class="sheet__row"><dt class="mono">Property</dt><dd><span class="sheet__blank">Your address</span></dd></div>
+        <div class="sheet__row"><dt class="mono">Scope</dt><dd>Exactly what will be done, written out before we start.</dd></div>
+        <div class="sheet__row is-check"><dt class="mono">Safety</dt><dd><b>Safety-conscious work.</b> A site briefing and a written plan before every job. Drop zones marked and kept clear.</dd></div>
+        <div class="sheet__row is-check"><dt class="mono">Equipment</dt><dd><b>Professional equipment.</b> Gear inspected and maintained, and the right machine for the access — not the biggest one.</dd></div>
+        <div class="sheet__row is-check"><dt class="mono">Site care</dt><dd><b>Respect for property.</b> Lawn protection where equipment rolls, careful lowering near structures, gardens treated like ours.</dd></div>
+        <div class="sheet__row is-check"><dt class="mono">Contact</dt><dd><b>Clear communication.</b> A written estimate that says exactly what will be done, and a call before we arrive.</dd></div>
+        <div class="sheet__row is-check"><dt class="mono">Schedule</dt><dd><b>Reliable scheduling.</b> We give you a date and keep it. If weather moves it, you hear from us first.</dd></div>
+        <div class="sheet__row sheet__row--price"><dt class="mono">Price</dt><dd>Fixed, in writing.</dd></div>
       </dl>
-    </div>
-    <form onsubmit="event.preventDefault();this.querySelector('.notice').style.display='block'">
-      <label>Name<input required autocomplete="name"></label>
-      <label>Phone<input required type="tel" autocomplete="tel"></label>
-      <label class="full">Address or ZIP<input autocomplete="street-address"></label>
-      <label class="full">What do you need?<select><option>Tree Removal</option><option>Tree Trimming</option><option>Stump Grinding</option><option>Tree Care</option><option>Something else</option></select></label>
-      <label class="full">Details<textarea placeholder="How many trees, how big, anything near the house or power lines?"></textarea></label>
-      <div class="full"><button class="btn btn-primary" type="submit">Get a Quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-      <div class="notice">This is a design preview — the form will be connected to BioTree's inbox when the site goes live.</div>
-    </form>
+      <footer class="sheet__foot mono"><span>Customer</span><span>BioTree</span></footer>
+      <i class="sheet__hole" aria-hidden="true"></i>
+    </article>
   </div>
 </section>
 
-<footer><div class="wrap">
-  <div>© 2026 BioTree · Oakdale, Minnesota</div>
-  <div class="demo-note">Design concept prepared for BioTree. Not the company's official website.</div>
-</div></footer>
-<div class="callbar"><a class="btn btn-primary" href="tel:+18003113919"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg> Call now</a><a class="btn btn-ghost" style="background:var(--surface)" href="#contact">Get a Quote</a></div>
-<script>addEventListener('scroll',()=>document.getElementById('top').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<!-- AREA -->
+<section class="area" id="area" data-tone="dark" aria-labelledby="ar-title">
+  <div class="wrap area__grid">
+    <div class="area__text">
+      <p class="label mono"><b>07</b>Service area</p>
+      <h2 class="area__title" id="ar-title" data-reveal>Oakdale and the towns around it.</h2>
+      <p data-reveal>Based in Oakdale, MN. Not sure you’re in range? Ask — we’ll tell you straight.</p>
+      <ul class="area__towns mono"></ul>
+    </div>
+    <figure class="area__map">
+      <svg class="map" viewBox="0 0 640 560" role="img" aria-label="Map of Oakdale and nearby towns"></svg>
+      <figcaption class="mono">Approximate positions of Oakdale and nearby towns.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" data-tone="light" aria-labelledby="f-title">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="label mono"><b>08</b>Questions</p>
+      <h2 class="faq__title" id="f-title" data-reveal>Answered plainly.</h2>
+      <p data-reveal>Something else? Send us a note or call <a href="tel:+18003113919">(800) 311-3919</a>.</p>
+    </div>
+    <div class="faq__list">
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="q1" id="b1">When should a tree be removed?<i></i></button></h3><div class="qa__a" id="q1" role="region" aria-labelledby="b1"><p>When it’s dead or dying, structurally unsound in a way pruning can’t fix, leaning toward a target with signs of root failure, or simply in the wrong place for what you need. Plenty of trees that look worrying can be kept — that’s what the assessment is for.</p></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="q2" id="b2">How much does tree removal cost?<i></i></button></h3><div class="qa__a" id="q2" role="region" aria-labelledby="b2"><p>It depends on the tree’s size and condition, how close it is to structures or lines, how easy the site is to reach, and whether you want the wood and stump removed. Rather than quote a range that may not fit your tree, we look at it in person and give you a fixed written price.</p></div></div>
+      
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="q4" id="b4">Can a damaged tree be saved?<i></i></button></h3><div class="qa__a" id="q4" role="region" aria-labelledby="b4"><p>Often, yes. Broken limbs can be cut back properly, and a tree that lost part of its crown can recover if the trunk and roots are sound. We’ll tell you honestly whether it’s worth trying — and when it isn’t.</p></div></div>
+      
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="q6" id="b6">What happens to the debris?<i></i></button></h3><div class="qa__a" id="q6" role="region" aria-labelledby="b6"><p>By default we haul everything away and leave the site raked and clean. If you’d like firewood cut to length or chips left for mulch, tell us at the estimate and we’ll plan for it.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact" data-tone="dark" aria-labelledby="c-title">
+  <div class="cta__media"><img src="https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=1600&q=76" srcset="https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=320&q=76 320w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=480&q=76 480w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=640&q=76 640w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=1280&q=76 1280w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=1600&q=76 1600w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=2000&q=76 2000w, https://images.unsplash.com/photo-1611859328053-3cbc9f9399f4?auto=format&fit=crop&w=2400&q=76 2400w" sizes="100vw" alt="A vast live oak with long, sweeping limbs" loading="lazy"></div>
+  <div class="cta__inner">
+    <p class="label mono"><b>09</b>Get an estimate</p>
+    <h2 class="cta__title" id="c-title"><span class="l"><span>Let’s make room</span></span><span class="l"><span>for what matters.</span></span></h2>
+    <div class="cta__row">
+      <button class="tag tag--lg" data-estimate><span>Request your estimate</span></button>
+      <a class="cta__tel" href="tel:+18003113919"><small class="mono">or call</small>(800) 311-3919</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-tone="dark">
+  <div class="wrap foot__cols">
+    <div><p class="mono foot__h">BioTree</p><p>Tree care in Oakdale, Minnesota.</p></div>
+    <nav aria-label="Footer"><p class="mono foot__h">Site</p><a href="#services" data-link>Services</a><a href="#approach" data-link>Approach</a><a href="#work" data-link>Work</a><a href="#area" data-link>Service area</a><a href="#faq" data-link>FAQ</a></nav>
+    <div><p class="mono foot__h">Contact</p><a href="tel:+18003113919">(800) 311-3919</a><button class="foot__btn" data-estimate>Request an estimate</button></div>
+    <div><p class="mono foot__h">Note</p><p class="foot__small">Design concept prepared for BioTree. Not the company’s official website. Phone and services from safetreecare.com. Photography from Unsplash. © 2026</p></div>
+  </div>
+  <p class="foot__word" aria-hidden="true">BioTree</p>
+</footer>
+
+<div class="dock" aria-label="Quick contact">
+  <a class="dock__call" href="tel:+18003113919"><span class="mono">Call</span>(800) 311-3919</a>
+  <button class="tag tag--sm" data-estimate><span>Get an estimate</span></button>
+</div>
+
+<div class="drawer" id="estimate" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel">
+    <button class="drawer__x" data-close aria-label="Close"><i></i><i></i></button>
+    <form class="form" novalidate>
+      <p class="label mono"><b>→</b>Get an estimate</p>
+      <h2 class="drawer__title" id="dr-title">Tell us about the tree.</h2>
+      <fieldset class="chips">
+        <legend>What do you need?</legend>
+        <label><input type="radio" name="service" value="Tree removal"><span>Removal</span></label>
+        <label><input type="radio" name="service" value="Tree trimming"><span>Trimming</span></label>
+        <label><input type="radio" name="service" value="Stump grinding"><span>Stump grinding</span></label>
+        <label><input type="radio" name="service" value="Not sure"><span>Not sure yet</span></label>
+        <p class="err" id="e-service" data-err="service"></p>
+      </fieldset>
+      <div class="f-row">
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name" data-err="name"></p></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="err" id="e-phone" data-err="phone"></p></div>
+      </div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email" data-err="email"></p></div>
+      <div class="f-row f-row--addr">
+        <div class="field"><label for="f-addr">Property address</label><input id="f-addr" name="address" autocomplete="street-address" required><p class="err" id="e-address" data-err="address"></p></div>
+        <div class="field"><label for="f-zip">ZIP</label><input id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" required><p class="err" id="e-zip" data-err="zip"></p></div>
+      </div>
+      <fieldset class="chips">
+        <legend>Is anything on a structure, car or line right now?</legend>
+        <label><input type="radio" name="urgent" value="No" checked><span>No</span></label>
+        <label><input type="radio" name="urgent" value="Yes"><span>Yes, it’s urgent</span></label>
+      </fieldset>
+      <p class="urgent" hidden>For anything on a structure or line, please also call <a href="tel:+18003113919">(800) 311-3919</a>, and stay clear of downed lines.</p>
+      <div class="field"><label for="f-msg">Anything we should know? <span>Optional</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <div class="form__foot">
+        <button class="tag tag--dark" type="submit"><span>Send request</span></button>
+        <p class="note mono">Demo form: validated here, not sent anywhere.</p>
+      </div>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" hidden tabindex="-1">
+      <p class="label mono"><b>✓</b>Request received</p>
+      <h2 class="drawer__title">Thank you, <span class="done__name"></span>.</h2>
+      <p>In a live version this would reach the BioTree office, and someone would call to arrange a time for the estimate.</p>
+      <p class="done__sum mono"></p>
+      <p class="note mono">Demo only — nothing was sent.</p>
+      <button class="tag tag--dark" data-close><span>Back to the site</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="../_oak/vendor/gsap.min.js"></script>
+<script src="../_oak/vendor/ScrollTrigger.min.js"></script>
+<script src="../_oak/vendor/lenis.min.js"></script>
+<script>window.OAK_AREA = {"lat": 44.963, "lon": -92.9649, "towns": [["Oakdale", 44.963, -92.9649, 1], ["Woodbury", 44.9239, -92.9594], ["Saint Paul", 44.9444, -93.0933], ["Minneapolis", 44.98, -93.2638], ["Eagan", 44.8041, -93.1669], ["Bloomington", 44.8408, -93.2983], ["Saint Louis Park", 44.9483, -93.348], ["Blaine", 45.1608, -93.2349], ["Coon Rapids", 45.12, -93.2877], ["Edina", 44.8897, -93.35], ["Apple Valley", 44.7319, -93.2177], ["Burnsville", 44.7677, -93.2777]], "pxMi": 12.57, "ring": 21};</script>
+<script src="../_oak/js/main.js?v=404"></script>
+<script type="module">
+const t=document.getElementById('tree');let done=false;const go=()=>{if(done)return;done=true;import('../_oak/js/tree.js?v=404')};
+const near=()=>{if(t.getBoundingClientRect().top<innerHeight+1800){removeEventListener('scroll',near);go()}};addEventListener('scroll',near,{passive:true});near();
+</script>
 </body>
 </html>
