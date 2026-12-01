@@ -108,7 +108,7 @@
     $('[data-about-title]').textContent = S.about.title;
     $('[data-about-text]').innerHTML = S.about.text.map(function (t) { return '<p class="about-p rv">' + esc(t) + '</p>'; }).join('');
   } else { var ab = $('#about'); if (ab) ab.remove(); }
-  var ot = $('[data-outro]'); if (ot) ot.innerHTML = S.outro || '';
+  var ot = $('[data-outro]'); if (ot) { ot.innerHTML = S.outro || ''; var lg = $('.logo svg'), sl = $('[data-logo]', ot); if (lg && sl) { sl.innerHTML = lg.outerHTML; sl.setAttribute('aria-label', 'AVENUE 23'); } }
 
   // ---------- команда ----------
   var teamEl = $('[data-team]'), tf = $('[data-team-filter]');
