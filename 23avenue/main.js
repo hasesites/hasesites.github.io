@@ -103,13 +103,33 @@
     tab = id; setBranch(cur, true);
   });
 
+  // ---------- о салоне, финальная фраза ----------
+  if (S.about) {
+    $('[data-about-title]').textContent = S.about.title;
+    $('[data-about-text]').innerHTML = S.about.text.map(function (t) { return '<p class="about-p rv">' + esc(t) + '</p>'; }).join('');
+  } else { var ab = $('#about'); if (ab) ab.remove(); }
+  var ot = $('[data-outro]'); if (ot) ot.innerHTML = S.outro || '';
+
   // ---------- команда ----------
-  var teamEl = $('[data-team]');
+  var teamEl = $('[data-team]'), tf = $('[data-team-filter]');
   if (S.team && S.team.length) {
     teamEl.innerHTML = S.team.map(function (m) {
-      return '<article class="tm rv"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + ', ' + m.role.toLowerCase()) + '" loading="lazy"></figure>' +
-        '<h3>' + esc(m.name) + '</h3><p>' + esc(m.role) + '</p>' + (m.branch ? '<small>Салон на ' + esc(m.branch) + '</small>' : '') + '</article>';
+      return '<article class="tm rv" data-cat="' + (m.cat || '') + '"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + (m.role ? ', ' + m.role.toLowerCase() : '')) + '" loading="lazy"></figure>' +
+        '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + '</article>';
     }).join('');
+    var cats = (S.teamCats || []).filter(function (c) { return S.team.some(function (m) { return m.cat === c.id; }); });
+    if (tf && cats.length > 1) {
+      tf.innerHTML = [{ id: '', name: 'Все' }].concat(cats).map(function (c, i) {
+        return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-tc="' + c.id + '">' + esc(c.name) + '</button>';
+      }).join('');
+      tf.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tc]'); if (!b) return;
+        var id = b.getAttribute('data-tc');
+        $$('[data-tc]', tf).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        $$('.tm', teamEl).forEach(function (el) { el.hidden = !!id && el.getAttribute('data-cat') !== id; el.classList.add('in'); });
+        teamEl.scrollLeft = 0;
+      });
+    } else if (tf) tf.remove();
   } else { teamEl.remove(); var lt = $('.lv-title'); if (lt) lt.remove(); }
 
   // ---------- уровни ----------
@@ -132,18 +152,20 @@
     }).join('');
   }
 
-  // ---------- косметика ----------
-  if (S.products && S.products.length) {
-    $('#products').hidden = false;
-    $('[data-products]').innerHTML = S.products.map(function (g) {
-      var key = String(g.photo).replace(/^img\//, '').replace(/\.webp$/, '');
-      var fig = g.photos && g.photos.length > 1
-        ? '<figure class="pd-duo">' + g.photos.map(function (p) { return '<img src="' + IMG(String(p).replace(/^img\//, '').replace(/\.webp$/, '')) + '" alt="' + esc(g.alt || g.title) + '" loading="lazy">'; }).join('') + '</figure>'
-        : '<figure><img src="' + IMG(key) + '" alt="' + esc(g.alt || g.title) + '" loading="lazy"></figure>';
-      return '<article class="pd rv">' + fig + '<div class="pd-body"><h3>' + esc(g.title) + '</h3><ul>' +
-        g.items.map(function (it) { return '<li><b>' + esc(it.name) + '</b>' + (it.text || it.vol ? '<span>' + esc(it.text) + (it.vol ? ', ' + esc(it.vol) : '') + '</span>' : '') + '</li>'; }).join('') + '</ul></div></article>';
-    }).join('') ;
-    $('[data-products]').insertAdjacentHTML('afterend', '<p class="pd-note">Наличие и цену подскажет администратор.</p>');
+  // ---------- косметика HADAT ----------
+  var SH = S.shop;
+  if (SH && SH.groups && SH.groups.length) {
+    $('#shop').hidden = false;
+    $('[data-shop-eyebrow]').textContent = SH.eyebrow;
+    $('[data-shop-title]').textContent = SH.title;
+    $('[data-shop-text]').textContent = SH.text;
+    $('[data-shop-photos]').innerHTML = (SH.photos || []).map(function (p) { return '<figure class="rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy"></figure>'; }).join('');
+    $('[data-shop]').innerHTML = SH.groups.map(function (g) {
+      return '<div class="sh-g rv"><h3>' + esc(g.title) + '</h3>' + g.items.map(function (it) {
+        var more = '<p>' + esc(it.text) + '</p>' + (it.use ? '<p><b>Назначение:</b> ' + esc(it.use) + '</p>' : '') + (it.hair ? '<p><b>Тип волос:</b> ' + esc(it.hair) + '</p>' : '');
+        return '<details class="sh-it"><summary><span class="sh-n"><b>' + esc(it.name) + '</b><small>' + esc(it.ru) + (it.vol ? ' · ' + esc(it.vol) : '') + '</small></span><span class="sh-p">' + esc(it.price) + '</span><i aria-hidden="true"></i></summary><div class="sh-more">' + more + '</div></details>';
+      }).join('') + '</div>';
+    }).join('');
   }
 
   // ---------- отзывы ----------
@@ -225,7 +247,7 @@
 
   // ---------- наклон карточек и «магнитные» кнопки ----------
   if (!reduce && matchMedia('(hover: hover)').matches) {
-    $$('.tm figure, .jw-item, .gal figure').forEach(function (el) {
+    $$('.tm figure, .jw-item, .gal figure, .sh-ph figure').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         el.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
