@@ -115,7 +115,7 @@
   if (S.team && S.team.length) {
     teamEl.innerHTML = S.team.map(function (m) {
       return '<article class="tm rv" data-cat="' + (m.cat || '') + '"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + (m.role ? ', ' + m.role.toLowerCase() : '')) + '" loading="lazy"></figure>' +
-        '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + '</article>';
+        '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + (m.more ? '<p class="tm-more">' + esc(m.more) + '</p>' : '') + (m.branch ? '<p class="tm-br">' + esc(m.branch) + '</p>' : '') + '</article>';
     }).join('');
     var cats = (S.teamCats || []).filter(function (c) { return S.team.some(function (m) { return m.cat === c.id; }); });
     if (tf && cats.length > 1) {
@@ -168,6 +168,12 @@
     }).join('');
   }
 
+  // ---------- частые вопросы ----------
+  var fq = $('[data-faq]');
+  if (fq && S.faq && S.faq.length) {
+    fq.innerHTML = S.faq.map(function (f) { return '<details class="fq rv"><summary><span>' + esc(f.q) + '</span><i aria-hidden="true"></i></summary><p>' + esc(f.a) + '</p></details>'; }).join('');
+  } else { var fs = $('#faq'); if (fs) fs.remove(); }
+
   // ---------- отзывы ----------
   var r = S.rating;
   if (r) { var ra = $('[data-rating]'); ra.href = r.url; ra.innerHTML = '<b>' + esc(r.value) + '</b><i aria-hidden="true">★★★★★</i><span>' + esc(r.count) + ' на ' + esc(r.source) + '</span>'; }
@@ -185,7 +191,7 @@
       (b.whatsapp ? row('wa', 'WhatsApp', '<a href="' + waUrl(b) + '" target="_blank" rel="noopener">Написать</a>') : '') +
       row('ig', 'Instagram', '<a href="' + S.instagram.url + '" target="_blank" rel="noopener">' + esc(S.instagram.handle) + '</a>');
     var map = g ? '<div class="ct-map"><iframe title="Карта: ' + esc(b.address) + '" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=' + g[0] + '%2C' + g[1] + '&z=16&pt=' + g[0] + '%2C' + g[1] + '%2Cpm2rdm"></iframe></div>' : '';
-    return '<article class="ct rv"><div class="ct-body"><h3>Салон на ' + esc(b.name) + '</h3>' + rows +
+    return '<article class="ct rv"><div class="ct-body"><h3>AVENUE 23, ' + esc(b.address) + '</h3>' + rows +
       '<div class="ct-act"><a class="btn btn-dark" href="' + mapUrl(b) + '" target="_blank" rel="noopener">Построить маршрут</a><a class="btn btn-line" href="' + S.booking + '" target="_blank" rel="noopener">Записаться</a></div></div>' + map + '</article>';
   }).join('');
   $('[data-fbranches]').innerHTML = S.branches.map(function (b) { return '<span>' + esc(b.address) + '</span>'; }).join('') + '<span>Ежедневно 9:00–21:00</span>';
