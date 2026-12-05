@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var S = window.SITE;
-  var IMG = function (n) { return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + '.webp?v=20261205b'); };
+  var IMG = function (n) { return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + '.webp?v=20261205c'); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
@@ -134,8 +134,8 @@
 
   // ---------- уровни ----------
   $('[data-levels]').innerHTML = S.levels.map(function (l) {
-    var short = l.text.split('. ')[0].replace(/\.$/, '') + '.';
-    return '<article class="lv rv"><b>' + l.short + '</b><h3>' + esc(l.name) + '</h3><p>' + esc(short) + '</p></article>';
+    var short = l.text ? l.text.split('. ')[0].replace(/\.$/, '') + '.' : '';
+    return '<article class="lv rv"><b>' + l.short + '</b><h3>' + esc(l.name) + '</h3>' + (short ? '<p>' + esc(short) + '</p>' : '') + '</article>';
   }).join('');
 
   // ---------- работы ----------
