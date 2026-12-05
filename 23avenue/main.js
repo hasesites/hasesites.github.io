@@ -34,8 +34,8 @@
   // общие ссылки
   $$('[data-book]').forEach(function (a) { a.href = S.booking; });
   $$('[data-insta]').forEach(function (a) { a.href = S.instagram.url; });
-  $$('[data-insta-handle]').forEach(function (el) { el.textContent = S.instagram.handle; });
-  $('[data-owner]').textContent = S.owner;
+  $$('[data-insta-handle]').forEach(function (el) { el.textContent = S.instagram.handle + (el.closest('.more') ? '' : '*'); });
+  $('[data-owner]').textContent = S.owner + (S.inn ? ', ИНН ' + S.inn : '') + (S.ogrnip ? ', ОГРНИП ' + S.ogrnip : '');
   $('[data-year]').textContent = new Date().getFullYear();
 
   // ---------- прайс ----------
@@ -114,7 +114,7 @@
   var teamEl = $('[data-team]'), tf = $('[data-team-filter]');
   if (S.team && S.team.length) {
     teamEl.innerHTML = S.team.map(function (m) {
-      return '<article class="tm rv" data-cat="' + (m.cat || '') + '"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + (m.role ? ', ' + m.role.toLowerCase() : '')) + '" loading="lazy"></figure>' +
+      return '<article class="tm rv" data-cat="' + (m.cat || '') + '"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + (m.role ? ', ' + m.role.toLowerCase() : '')) + '" loading="lazy" decoding="async"></figure>' +
         '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + (m.more ? '<p class="tm-more">' + esc(m.more) + '</p>' : '') + (m.branch ? '<p class="tm-br">' + esc(m.branch) + '</p>' : '') + '</article>';
     }).join('');
     var cats = (S.teamCats || []).filter(function (c) { return S.team.some(function (m) { return m.cat === c.id; }); });
@@ -139,7 +139,7 @@
   }).join('');
 
   // ---------- работы ----------
-  $('[data-gallery]').innerHTML = S.gallery.map(function (g) { return '<figure class="rv"><img src="' + IMG(g.img) + '" alt="' + esc(g.alt) + '" loading="lazy"></figure>'; }).join('');
+  $('[data-gallery]').innerHTML = S.gallery.map(function (g) { return '<figure class="rv"><img src="' + IMG(g.img) + '" alt="' + esc(g.alt) + '" loading="lazy" decoding="async"></figure>'; }).join('');
 
   // ---------- украшения ----------
   var J = S.jewelry;
@@ -148,7 +148,7 @@
     $('[data-jw-title]').textContent = J.title;
     $('[data-jw-text]').textContent = J.text;
     $('[data-jewelry]').innerHTML = J.photos.map(function (p, i) {
-      return '<figure class="jw-item jw-' + (i + 1) + ' rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy"></figure>';
+      return '<figure class="jw-item jw-' + (i + 1) + ' rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></figure>';
     }).join('');
   }
 
@@ -159,7 +159,7 @@
     $('[data-shop-eyebrow]').textContent = SH.eyebrow;
     $('[data-shop-title]').textContent = SH.title;
     $('[data-shop-text]').textContent = SH.text;
-    $('[data-shop-photos]').innerHTML = (SH.photos || []).map(function (p) { return '<figure class="rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy"></figure>'; }).join('');
+    $('[data-shop-photos]').innerHTML = (SH.photos || []).map(function (p) { return '<figure class="rv"><img src="' + IMG(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></figure>'; }).join('');
     $('[data-shop]').innerHTML = SH.groups.map(function (g) {
       return '<div class="sh-g rv"><h3>' + esc(g.title) + '</h3>' + g.items.map(function (it) {
         var more = '<p>' + esc(it.text) + '</p>' + (it.use ? '<p><b>Назначение:</b> ' + esc(it.use) + '</p>' : '') + (it.hair ? '<p><b>Тип волос:</b> ' + esc(it.hair) + '</p>' : '');
@@ -188,11 +188,11 @@
     var rows = row('pin', 'Адрес', '<span>' + esc(S.city + ', ' + b.address) + '</span>') +
       (b.phone ? row('phone', 'Телефон', '<a href="tel:' + b.phone.replace(/[^\d+]/g, '') + '">' + esc(b.phone) + '</a>') : '') +
       row('clock', 'График работы', '<span>' + esc(b.hours) + '</span>') +
-      (b.whatsapp ? row('wa', 'WhatsApp', '<a href="' + waUrl(b) + '" target="_blank" rel="noopener">Написать</a>') : '') +
-      row('ig', 'Instagram', '<a href="' + S.instagram.url + '" target="_blank" rel="noopener">' + esc(S.instagram.handle) + '</a>');
-    var map = g ? '<div class="ct-map"><iframe title="Карта: ' + esc(b.address) + '" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=' + g[0] + '%2C' + g[1] + '&z=16&pt=' + g[0] + '%2C' + g[1] + '%2Cpm2rdm"></iframe></div>' : '';
+      (b.whatsapp ? row('wa', 'WhatsApp', '<a href="' + waUrl(b) + '" target="_blank" rel="noopener noreferrer">Написать</a>') : '') +
+      row('ig', 'Instagram*', '<a href="' + S.instagram.url + '" target="_blank" rel="noopener noreferrer">' + esc(S.instagram.handle) + '</a>*');
+    var map = g ? '<div class="ct-map"><iframe referrerpolicy="strict-origin-when-cross-origin" title="Карта: ' + esc(b.address) + '" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=' + g[0] + '%2C' + g[1] + '&z=16&pt=' + g[0] + '%2C' + g[1] + '%2Cpm2rdm"></iframe></div>' : '';
     return '<article class="ct rv"><div class="ct-body"><h3>AVENUE 23, ' + esc(b.address) + '</h3>' + rows +
-      '<div class="ct-act"><a class="btn btn-dark" href="' + mapUrl(b) + '" target="_blank" rel="noopener">Построить маршрут</a><a class="btn btn-line" href="' + S.booking + '" target="_blank" rel="noopener">Записаться</a></div></div>' + map + '</article>';
+      '<div class="ct-act"><a class="btn btn-dark" href="' + mapUrl(b) + '" target="_blank" rel="noopener noreferrer">Построить маршрут</a><a class="btn btn-line" href="' + S.booking + '" target="_blank" rel="noopener noreferrer">Записаться</a></div></div>' + map + '</article>';
   }).join('');
   $('[data-fbranches]').innerHTML = S.branches.map(function (b) { return '<span>' + esc(b.address) + '</span>'; }).join('') + '<span>Ежедневно 9:00–21:00</span>';
 
@@ -279,4 +279,15 @@
     });
     setTimeout(function () { rvs.forEach(function (el) { el.classList.add('in'); }); }, 4000);
   } else rvs.forEach(function (el) { el.classList.add('in'); });
+
+  // ---------- уведомление о cookie ----------
+  (function () {
+    var KEY = 'av23_cookie_ok', ok = false;
+    try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (ok) return;
+    var bar = document.createElement('div'); bar.className = 'ck'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Уведомление о cookie');
+    bar.innerHTML = '<p>Сайт использует файлы cookie: они нужны для работы встроенной Яндекс Карты. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="politika.html">политикой обработки персональных данных</a>.</p><button type="button" class="btn btn-dark">Понятно</button>';
+    bar.querySelector('button').addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} bar.classList.add('ck-hide'); setTimeout(function () { bar.remove(); }, 400); });
+    document.body.appendChild(bar); requestAnimationFrame(function () { bar.classList.add('ck-on'); });
+  })();
 })();

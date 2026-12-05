@@ -498,3 +498,16 @@ body { background: var(--bg); color: var(--ink); }
 .fq[open] i { background: var(--pink-2); } .fq[open] i::after { transform: rotate(0deg); }
 .fq p { margin: -4px 0 20px; font-size: 15px; line-height: 1.65; color: var(--ink-2); animation: shIn .4s var(--ease); }
 @media (max-width: 520px) { .fq { padding: 0 18px; } .fq summary { font-size: 17px; padding: 16px 0; } }
+
+/* 05.12: юр. блок, cookie, плавные фото HADAT */
+.ftr-low a { text-decoration: none; } .ftr-low a:hover { color: var(--ink); }
+.ftr-legal { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--ink-2); opacity: .85; }
+.ftr-legal p { margin: 0 0 6px; max-width: 90ch; }
+.ck { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto; padding: 14px 16px 14px 20px; border-radius: 18px; background: #fff; box-shadow: 0 18px 50px -20px rgba(40, 20, 35, .35); font-size: 13.5px; line-height: 1.45; color: var(--ink-2); opacity: 0; transform: translateY(16px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
+.ck.ck-on { opacity: 1; transform: none; } .ck.ck-hide { opacity: 0; transform: translateY(16px); }
+.ck p { margin: 0; flex: 1; } .ck a { color: var(--ink); }
+.ck .btn { flex: none; min-height: 42px; padding: 0 22px; font-size: 14px; }
+@media (max-width: 760px) { .ck { bottom: calc(84px + env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 10px; } }
+/* фото HADAT: без размытия и сдвига — тяжёлый blur на больших фото давал рывки */
+.js .sh-ph figure.rv { filter: none; transform: none; transition: opacity .7s var(--ease-out); }
+.sh-ph img { transform: translateZ(0); backface-visibility: hidden; }
