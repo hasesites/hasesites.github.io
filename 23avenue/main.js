@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var S = window.SITE;
-  var IMG = function (n) { return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + '.webp?v=20261205c'); };
+  var IMG = function (n) { return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + '.webp?v=20261207'); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
