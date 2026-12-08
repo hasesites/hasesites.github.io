@@ -511,3 +511,16 @@ body { background: var(--bg); color: var(--ink); }
 /* фото HADAT: без размытия и сдвига — тяжёлый blur на больших фото давал рывки */
 .js .sh-ph figure.rv { filter: none; transform: none; transition: opacity .7s var(--ease-out); }
 .sh-ph img { transform: translateZ(0); backface-visibility: hidden; }
+
+/* 08.12: второй ряд мозаики украшений */
+.jw-5 { grid-column: 1; grid-row: 4 / span 3; }
+.jw-6 { grid-column: 2 / span 2; grid-row: 4 / span 2; }
+.jw-7 { grid-column: 4; grid-row: 4 / span 3; }
+.jw-8 { grid-column: 2 / span 2; grid-row: 6; }
+@media (max-width: 760px) {
+  .jw-5 { grid-column: 1; grid-row: 7 / span 3; }
+  .jw-7 { grid-column: 2; grid-row: 7 / span 3; }
+  .jw-6 { grid-column: 1 / span 2; grid-row: 10 / span 2; }
+  .jw-8 { grid-column: 1 / span 2; grid-row: 12; }
+}
+.jw-5 img, .jw-6 img, .jw-7 img, .jw-8 img { scale: 1.2; }
