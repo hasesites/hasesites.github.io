@@ -1,7 +1,10 @@
 (function () {
   'use strict';
   var S = window.SITE;
-  var IMG = function (n) { return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + '.webp?v=20261208'); };
+  var IMG = function (n) {
+    var ext = ({ 'pl-alena-k': '.jpg', 'team-darya': '.jpg', 'team-ella': '.jpg' })[n] || '.webp';
+    return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + ext + '?v=20261214');
+  };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
