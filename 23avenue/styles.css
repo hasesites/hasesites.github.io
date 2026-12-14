@@ -264,6 +264,7 @@ a { color: inherit; }
 .tm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
 .tm figure { margin: 0 0 16px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: var(--pink); }
 .tm img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.tm .tm-avatar { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(145deg, #F7EBF0, #EBD8E1); color: #A77D94; font: 400 clamp(38px, 5vw, 72px)/1 var(--f-d); }
 .tm:hover img { transform: scale(1.03); }
 .tm h3 { margin: 0 0 4px; font: 400 22px/1.2 var(--f-d); }
 .tm p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }

@@ -217,7 +217,7 @@ window.SITE = {
     { name: 'Лиана', role: 'Старший мастер', cat: 'nails', photo: 'team-liana' },
     { name: 'Анна Андрусова', role: 'Старший мастер', cat: 'nails', photo: 'team-anna-a' },
     { name: 'Ирина Мелконова', role: 'Мастер ногтевого сервиса', cat: 'nails', photo: 'team-irina-m' },
-    { name: 'Снежанна Юфанова', role: 'Мастер-юниор', cat: 'nails', photo: 'team-snezhanna' },
+    { name: 'Снежана Ефанова', role: 'Мастер-юниор', cat: 'nails', photo: 'team-snezhanna' },
     { name: 'Эрика', role: 'Мастер-юниор', cat: 'nails', photo: 'team-erika' },
     { name: 'Милана Мусаева', role: 'Мастер-юниор', cat: 'nails', photo: 'team-milana-2' },
     { name: 'Алина', role: 'Мастер-бровист', cat: 'brows', photo: 'team-alina' },
@@ -245,7 +245,8 @@ window.SITE = {
     { name: 'София Луспикаян', role: 'Визажист', photo: 'team-sofia-l' },
     { name: 'Соня Мохамед', role: '', photo: 'team-sonya' },
     { name: 'Дарья Братченко', role: 'Мастер лазерной эпиляции', cat: 'laser', photo: 'team-darya' },
-    { name: 'Элла', photo: 'team-ella' },
+    { name: 'Элла Мадатян', role: '', cat: 'nails', photo: 'team-ella' },
+    { name: 'Стелла Мадатян', role: '', cat: 'nails' },
   ],
 
   branches: [

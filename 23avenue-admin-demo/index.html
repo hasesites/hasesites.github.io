@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241e21">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Демо-панель · AVENUE 23</title>
+  <link rel="stylesheet" href="../23avenue/fonts.css?v=20261214-2">
+  <link rel="stylesheet" href="styles.css?v=20261214-2">
+  <script src="../23avenue/config.js?v=20261214-2"></script>
+  <script src="demo.js?v=20261214-2" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AVENUE 23 — главная демонстрации">
+        <span class="brand-mark">A</span>
+        <span><strong>AVENUE 23</strong><small>ПАНЕЛЬ САЙТА</small></span>
+      </a>
+      <div class="demo-tag"><span></span> Демонстрация · только просмотр</div>
+      <nav class="side-nav" aria-label="Разделы панели" id="navigation"></nav>
+      <div class="sidebar-foot">
+        <div class="owner-chip"><span class="owner-avatar">23</span><span><b>AVENUE 23</b><small>Ростов-на-Дону</small></span></div>
+        <p>Панель не подключена к сайту</p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <div class="crumb"><span>AVENUE 23</span><i>/</i><b id="crumbTitle">Обзор</b></div>
+        <div class="top-actions">
+          <span class="view-chip"><span></span> Только просмотр</span>
+          <a class="site-link" href="../23avenue/" target="_blank" rel="noopener noreferrer">Публичный сайт <span>↗</span></a>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <div class="notice-bar"><span class="notice-icon">i</span><span><b>Демонстрационная версия — только просмотр.</b> Данные показаны для знакомства с будущей панелью. Изменения отключены.</span></div>
+        <section id="pageContent" aria-live="polite"></section>
+        <footer class="page-foot"><span>AVENUE 23 · концепт административной панели</span><span>Демо-контент основан на публичном сайте</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head"><div><p class="eyebrow">Предпросмотр записи</p><h2 id="modalTitle">Карточка</h2></div><button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button></header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-foot"><span class="lock-label">◉ Поля заблокированы в демо-режиме</span><button class="btn btn-muted" type="button" data-blocked>Сохранить</button></footer>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
