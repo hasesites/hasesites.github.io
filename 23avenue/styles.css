@@ -483,8 +483,6 @@ body { background: var(--bg); color: var(--ink); }
 
 /* 03.12: доп. строки в карточке мастера */
 .tm .tm-more { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--ink-2); opacity: .85; }
-.tm .tm-br { margin-top: 6px; font: 400 10.5px/1 var(--f-c); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.tm .tm-br::before { content: ""; display: inline-block; width: 12px; height: 1px; margin: 0 6px 3px 0; background: var(--pink-2); vertical-align: middle; }
 
 /* частые вопросы */
 .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 10px; }

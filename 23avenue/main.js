@@ -118,7 +118,7 @@
   if (S.team && S.team.length) {
     teamEl.innerHTML = S.team.map(function (m) {
       return '<article class="tm rv" data-cat="' + (m.cat || '') + '"><figure><img src="' + IMG(m.photo) + '" alt="' + esc(m.name + (m.role ? ', ' + m.role.toLowerCase() : '')) + '" loading="lazy" decoding="async"></figure>' +
-        '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + (m.more ? '<p class="tm-more">' + esc(m.more) + '</p>' : '') + (m.branch ? '<p class="tm-br">' + esc(m.branch) + '</p>' : '') + '</article>';
+        '<h3>' + esc(m.name) + '</h3>' + (m.role ? '<p>' + esc(m.role) + '</p>' : '') + (m.more ? '<p class="tm-more">' + esc(m.more) + '</p>' : '') + '</article>';
     }).join('');
     var cats = (S.teamCats || []).filter(function (c) { return S.team.some(function (m) { return m.cat === c.id; }); });
     if (tf && cats.length > 1) {
