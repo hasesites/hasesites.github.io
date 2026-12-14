@@ -18,12 +18,12 @@
   const branchSelect = () => `<label class="field-label"><span>Филиал</span><select data-branch>${S.branches.map((b,i)=>`<option value="${i}" ${i===branchIndex?'selected':''}>${esc(b.name)}</option>`).join('')}</select></label>`;
   const head = (eyebrow,title,sub,actions='') => `<div class="page-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p class="page-sub">${esc(sub)}</p></div><div class="head-actions">${actions}</div></div>`;
   const btn = (label,icon='＋',kind='btn-primary') => `<button class="btn ${kind}" type="button" data-blocked>${icon} ${esc(label)}</button>`;
-  const actionButtons = () => `<div class="row-actions"><button class="tiny-btn" type="button" data-preview title="Открыть заблокированный предпросмотр" aria-label="Предпросмотр записи">↗</button><button class="tiny-btn" type="button" data-blocked title="Удаление отключено" aria-label="Удалить запись">×</button></div>`;
+  const actionButtons = () => `<div class="row-actions"><button class="tiny-btn" type="button" data-preview title="Открыть заблокированный предпросмотр" aria-label="Предпросмотр записи">↗ <span>Просмотр</span></button><button class="tiny-btn" type="button" data-blocked title="Удаление отключено" aria-label="Удалить запись">× <span>Удалить</span></button></div>`;
   const badge = text => `<span class="badge">${esc(text)}</span>`;
   const avatar = m => m.photo ? `<img src="${img(m.photo)}" alt="" loading="lazy">` : `<span class="avatar" aria-label="Фото не добавлено">${esc(initials(m.name))}</span>`;
   const role = m => m.role || 'Квалификация не указана';
   const navHTML = () => {
-    const groups = [{label:'УПРАВЛЕНИЕ',ids:['dashboard','masters','services','prices']},{label:'КОНТЕНТ',ids:['photos','promos','news','banners','texts','shop','faq']},{label:'САЙТ',ids:['contacts','settings']}];
+    const groups = [{label:'Обзор',ids:['dashboard']},{label:'Сервис салона',ids:['masters','services','prices']},{label:'Контент сайта',ids:['photos','promos','news','banners','texts','shop','faq']},{label:'Информация о салоне',ids:['contacts','settings']}];
     nav.innerHTML = groups.map(g=>`<div class="nav-label">${g.label}</div>${g.ids.map(id=>{const n=NAV.find(x=>x[2]===id);return `<button class="nav-item" type="button" data-nav="${id}" ${page===id?'aria-current="page"':''}><span class="nav-icon">${n[1]}</span>${n[0]}</button>`;}).join('')}`).join('');
   };
   const counts = () => ({team:S.team.length, branches:S.branches.length, gallery:S.gallery.length, categories:S.directions.length});
@@ -37,9 +37,10 @@
   const masters = () => {
     const cats=[['all','Все'],...S.teamCats.map(c=>[c.id,c.name])];
     const list=S.team.filter(m=>category==='all'||m.cat===category);
-    return `${head('Команда','Мастера','Список профилей с публичного сайта. Категории и квалификация показаны по имеющимся данным.',btn('Добавить мастера'))}
-      <div class="filter-row"><span class="filter-label">Специализация</span>${cats.map(c=>`<button type="button" class="chip" data-category="${esc(c[0])}" aria-pressed="${category===c[0]}">${esc(c[1])}</button>`).join('')}</div>
-      <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>МАСТЕР</th><th>СПЕЦИАЛИЗАЦИЯ</th><th>КВАЛИФИКАЦИЯ</th><th>ФОТО</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td><div class="person-cell">${avatar(m)}<span class="person-name">${esc(m.name)}<small>${esc(m.more||'Команда AVENUE 23')}</small></span></div></td><td>${badge(S.teamCats.find(c=>c.id===m.cat)?.name||'Не указана')}</td><td class="secondary">${esc(role(m))}</td><td>${m.photo?'<span class="status-pill">Добавлено</span>':'<span class="status-pill empty">Не добавлено</span>'}</td><td>${actionButtons()}</td></tr>`).join('')}</tbody></table></div></div>`;
+    return `${head('Команда','Мастера','Профили мастеров и их специализации.',btn('Добавить мастера'))}
+      <div class="filter-row"><span class="filter-label">Выберите специализацию</span>${cats.map(c=>`<button type="button" class="chip" data-category="${esc(c[0])}" aria-pressed="${category===c[0]}">${esc(c[1])}</button>`).join('')}</div>
+      <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>МАСТЕР</th><th>СПЕЦИАЛИЗАЦИЯ</th><th>КВАЛИФИКАЦИЯ</th><th>ФОТО</th><th>ДЕЙСТВИЯ</th></tr></thead><tbody>${list.map(m=>`<tr><td><div class="person-cell">${avatar(m)}<span class="person-name">${esc(m.name)}<small>${esc(m.more||'Команда AVENUE 23')}</small></span></div></td><td>${badge(S.teamCats.find(c=>c.id===m.cat)?.name||'Не указана')}</td><td class="secondary">${esc(role(m))}</td><td>${m.photo?'<span class="status-pill">Фото есть</span>':'<span class="status-pill empty">Без фото</span>'}</td><td>${actionButtons()}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="master-cards">${list.map(m=>`<article class="master-card">${avatar(m)}<div class="master-card-main"><h2>${esc(m.name)}</h2>${badge(S.teamCats.find(c=>c.id===m.cat)?.name||'Специализация не указана')}<p>${esc(role(m))}</p><div class="master-card-photo-status">${m.photo?'Фото добавлено':'Фото не добавлено'}</div></div>${actionButtons()}</article>`).join('')}</div>`;
   };
   const uniqueGroups = () => {const a=[];for(const b of S.branches)for(const g of b.groups)if(!a.some(x=>x.id===g.id))a.push(g);return a;};
   const serviceCount = g => S.branches.reduce((n,b)=>n+(b.groups.find(x=>x.id===g.id)?.items||[]).filter(i=>i.name).length,0);
@@ -48,12 +49,13 @@
   const getGroups = () => branch().groups;
   const priceValue = (item, level) => {const v=item.p?item.p[level]:item.price;return v==null?'Уточнить при записи':`${String(v).includes('₽')?v:`${v} ₽`}`;};
   const priceRows = g => g.items.map(i=>i.sub?`<tr class="group-row"><td colspan="6">${esc(i.sub)}</td></tr>`:`<tr><td>${esc(i.name)}</td>${g.byLevel?S.levels.map(l=>`<td>${esc(priceValue(i,l.id))}</td>`).join(''):`<td>${esc(priceValue(i))}</td>`}<td>${actionButtons()}</td></tr>`).join('');
+  const priceCards = g => g.items.map(i=>i.sub?`<div class="price-section-label">${esc(i.sub)}</div>`:`<article class="price-card"><h3>${esc(i.name)}</h3><div class="price-levels">${g.byLevel?S.levels.map(l=>`<div class="price-level"><span>${esc(l.name)}</span><b>${esc(priceValue(i,l.id))}</b></div>`).join(''):`<div class="price-level"><span>Стоимость</span><b>${esc(priceValue(i))}</b></div>`}</div><div class="price-card-actions">${actionButtons()}</div></article>`).join('');
   const prices = () => {
     const groups=getGroups(), selected=groups.find(g=>g.id===category)||groups[0];
-    return `${head('Прайс-листы','Цены по филиалам','Отображение опубликованных цен. Каждое изменение в панели будет доступно только после отдельного согласования.',btn('Добавить услугу'))}
+    return `${head('Прайс-листы','Цены по филиалам','Публичные цены и категории услуг.',btn('Добавить услугу'))}
       <div class="toolbar">${branchSelect()}<div class="filter-row">${groups.map(g=>`<button class="chip" type="button" data-category="${esc(g.id)}" aria-pressed="${selected?.id===g.id}">${esc(g.title)}</button>`).join('')}</div></div>
       <div class="panel-head"><div><h2>${esc(selected?.title||'Прайс')}</h2><p>${esc(branch().address)} · ${selected?.byLevel?'Стоимость зависит от квалификации мастера':''}</p></div><button class="btn" type="button" data-blocked>⤓ Экспорт</button></div>
-      <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>УСЛУГА</th>${selected?.byLevel?S.levels.map(l=>`<th>${esc(l.short)}</th>`).join(''):'<th>СТОИМОСТЬ</th>'}<th></th></tr></thead><tbody>${selected?priceRows(selected):''}</tbody></table></div></div>`;
+      <div class="table-wrap"><div class="table-scroll"><table><thead><tr><th>УСЛУГА</th>${selected?.byLevel?S.levels.map(l=>`<th>${esc(l.short)}</th>`).join(''):'<th>СТОИМОСТЬ</th>'}<th>ДЕЙСТВИЯ</th></tr></thead><tbody>${selected?priceRows(selected):''}</tbody></table></div></div><div class="price-cards">${selected?priceCards(selected):''}</div>`;
   };
   const photos = () => {
     const isTeam=photoTab==='team';
