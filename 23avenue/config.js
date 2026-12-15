@@ -245,8 +245,8 @@ window.SITE = {
     { name: 'София Луспикаян', role: 'Визажист', photo: 'team-sofia-l' },
     { name: 'Соня Мохамед', role: '', photo: 'team-sonya' },
     { name: 'Дарья Братченко', role: 'Мастер лазерной эпиляции', cat: 'laser', photo: 'team-darya' },
-    { name: 'Элла Мадатян', role: '', cat: 'nails', photo: 'team-ella' },
-    { name: 'Стелла Мадатян', role: '', cat: 'nails' },
+    { name: 'Элла Мадатян', role: 'Мастер-юниор', cat: 'nails', photo: 'team-ella' },
+    { name: 'Стелла Мадатян', role: 'Мастер-юниор', cat: 'nails' },
   ],
 
   branches: [
@@ -274,8 +274,7 @@ window.SITE = {
 
   // Категории на главной: по клику открывается нужный раздел прайса.
   directions: [
-    { tab: 'nails', title: 'Маникюр и педикюр' },
-    { tab: 'nailx', title: 'Дизайн ногтей' },
+    { tab: 'nails', title: 'Маникюр, педикюр и дизайн ногтей' },
     { tab: 'brows', title: 'Брови и ресницы' },
     { tab: 'cosmo', title: 'Косметология' },
     { tab: 'hair', title: 'Волосы' },
@@ -283,9 +282,8 @@ window.SITE = {
     { tab: 'sugar', title: 'Шугаринг' },
     { tab: 'laser', title: 'Лазерная эпиляция' },
     { tab: 'massage', title: 'Массаж' },
-    { tab: 'tan', title: 'Загар' },
+    { tab: 'tan', title: 'Загар и солярий' },
     { tab: 'pierce', title: 'Пирсинг' },
-    { tab: 'solar', title: 'Солярий' },
   ],
 
   // Отзывы — настоящие, с 2ГИС (салон на Мясникова), ноябрь 2026.

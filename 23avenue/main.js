@@ -2,7 +2,7 @@
   'use strict';
   var S = window.SITE;
   var IMG = function (n) {
-    var ext = ({ 'pl-alena-k': '.jpg', 'team-darya': '.jpg', 'team-ella': '.jpg' })[n] || '.webp';
+    var ext = ({ 'pl-alena-k': '.jpg', 'team-darya': '.jpg', 'team-ella': '.jpg', 'pl-lyubov': '.jpg' })[n] || '.webp';
     return (window.IMG_MAP && window.IMG_MAP[n]) || ('img/' + n + ext + '?v=20261214-2');
   };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
